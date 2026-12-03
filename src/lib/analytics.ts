@@ -28,3 +28,10 @@ export const SECURITY_CONTACT_FORM = {
   form_id: 'security_contact',
   form_name: 'Springspot Security contact',
 } as const;
+
+/** Newsletter signup forms, one id per place (see NewsletterLocation in klaviyo.ts). */
+export const NEWSLETTER_FORMS = {
+  home: { form_id: 'newsletter_home', form_name: 'Newsletter (home page)' },
+  blog: { form_id: 'newsletter_blog', form_name: 'Newsletter (blog)' },
+  post: { form_id: 'newsletter_post', form_name: 'Newsletter (blog post)' },
+} as const;

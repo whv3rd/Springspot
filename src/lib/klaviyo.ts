@@ -23,6 +23,18 @@ export const KLAVIYO_SOURCE = 'springspot - score';
 /** Source for the Springspot Stack breakdown gate. */
 export const KLAVIYO_STACK_SOURCE = 'springspot - stack breakdown';
 
+/** Where a newsletter signup form sits. Each place gets its own source and form id. */
+export type NewsletterLocation = 'home' | 'blog' | 'post';
+/** Source for a newsletter signup form, e.g. `springspot - newsletter home`. */
+export function newsletterSource(location: NewsletterLocation): string {
+  return `springspot - newsletter ${location}`;
+}
+
+/** Standard profile fields a form can set alongside the email. */
+export interface ProfileFields {
+  first_name?: string;
+}
+
 /** Custom profile properties: what Klaviyo segments and flows key on. */
 export type ProfileProperties = Record<string, string | number>;
 
@@ -57,7 +69,9 @@ export function buildSubscriptionRequest(
   email: string,
   properties: ProfileProperties,
   source: string = KLAVIYO_SOURCE,
+  fields: ProfileFields = {},
 ): KlaviyoRequest {
+  const firstName = fields.first_name?.trim();
   const url = `${KLAVIYO_ENDPOINT}?company_id=${encodeURIComponent(config.siteKey.trim())}`;
   return {
     url,
@@ -76,6 +90,7 @@ export function buildSubscriptionRequest(
               type: 'profile',
               attributes: {
                 email: email.trim().toLowerCase(),
+                ...(firstName ? { first_name: firstName } : {}),
                 properties,
                 subscriptions: { email: { marketing: { consent: 'SUBSCRIBED' } } },
               },
@@ -102,8 +117,9 @@ export async function subscribe(
   email: string,
   properties: ProfileProperties,
   source: string = KLAVIYO_SOURCE,
+  fields: ProfileFields = {},
 ): Promise<boolean> {
-  const request = buildSubscriptionRequest(config, email, properties, source);
+  const request = buildSubscriptionRequest(config, email, properties, source, fields);
   try {
     const response = await fetch(request.url, {
       method: 'POST',

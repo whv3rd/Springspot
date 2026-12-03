@@ -66,12 +66,16 @@ The site is fully static, so no adapter is needed. One-time setup in the Cloudfl
    - Build command: `npm run build`
    - Build output directory: `dist`
    - Production branch: `main`
-3. Environment variables (Production and Preview): `NODE_VERSION` = `22`, plus `PUBLIC_KLAVIYO_SITE_KEY` and `PUBLIC_KLAVIYO_LIST_ID` for the Score's email gate and the Security contact form (see `.env.example`). Without the Klaviyo keys the Score and the form still work but send nothing to Klaviyo. They are read at build time, so redeploy after changing them.
+3. Environment variables (Production and Preview): `NODE_VERSION` = `22`, plus `PUBLIC_KLAVIYO_SITE_KEY` and `PUBLIC_KLAVIYO_LIST_ID` for the Score's email gate, the newsletter signups and the Security contact form (see `.env.example`). Without the Klaviyo keys the Score and the forms still work but send nothing to Klaviyo. They are read at build time, so redeploy after changing them.
 4. Save and deploy.
 
 After that, every push to `main` deploys to production, and every PR gets a preview deployment with its own URL, posted on the PR.
 
 The `site` URL in `astro.config.mjs` is a placeholder (`https://springspot.pages.dev`) until the domain is decided. Update it when a custom domain is attached in Pages → Custom domains, and add the domain to `PRODUCTION_HOSTS` in `src/lib/site.ts`: until then a Cloudflare build is `noindex`, so it can't compete in search with the live copy at willvinton.com/springspot.
+
+## Newsletter signups
+
+`<Newsletter location="home|blog|post">` (`src/components/Newsletter.astro`) is on the home page, the blog index and the end of every post. It takes a first name (optional) and an email. `src/scripts/newsletter.ts` subscribes them to the Klaviyo Email List with `subscribe()` (`src/lib/klaviyo.ts`): marketing consent, `first_name`, a `signup_location` property, and a source per place (`springspot - newsletter home`, `… blog`, `… post`), so Klaviyo shows which form someone used. On success the fields are replaced by a checkmark. If Klaviyo can't be reached, it shows an error and the person can try again. Analytics form ids: `newsletter_home`, `newsletter_blog`, `newsletter_post`.
 
 ## Springspot Security (`/security`)
 
