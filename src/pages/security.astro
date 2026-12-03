@@ -7,7 +7,8 @@
 // forensics, or compliance sign-off. See the "What we are — and aren't" card.
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SecurityLogo from '@/components/SecurityLogo.astro';
-import { SECURITY, SECURITY_NAV, securityMailto } from '@/lib/security';
+import { CONTACT_TOPICS, SECURITY, SECURITY_NAV, securityMailto } from '@/lib/security';
+import { SECURITY_CONTACT_FORM } from '@/lib/analytics';
 
 const FONTS =
   'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap';
@@ -147,13 +148,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <aside class="notice" aria-label="Pricing">
         <p class="wrap">
           <strong>We're finalizing our pricing.</strong> Until then, every engagement is scoped and
-          quoted individually. Email{' '}
+          quoted individually.{' '}
           <a
-            href={securityMailto('Springspot Security enquiry')}
+            href="#contact"
+            data-contact-topic="Pricing and quotes"
             data-track="cta_click"
-            data-track-link-text="Pricing notice email"
+            data-track-link-text="Pricing notice contact"
           >
-            {SECURITY.email}
+            Get in touch
           </a>{' '}
           for details, or learn more at <a href="https://www.willvinton.com/">willvinton.com</a>.
         </p>
@@ -177,7 +179,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <a class="btn btn--coral-outline" href="#help-now">
             Something's wrong? Get help
           </a>
-          <a class="btn btn--green" href="#contact">
+          <a class="btn btn--green" href="#contact" data-contact-topic="Free 30-minute call">
             Book a free call
           </a>
         </div>
@@ -201,7 +203,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <div class="hero-actions">
               <a
                 class="btn btn--green btn--lg"
-                href={securityMailto('Free 30-minute call')}
+                href="#contact"
+                data-contact-topic="Free 30-minute call"
                 data-track="cta_click"
                 data-track-link-text="Book a free 30-minute call"
               >
@@ -302,7 +305,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
             </div>
             <a
               class="btn btn--coral btn--lg"
-              href={securityMailto('Urgent: need help now')}
+              href="#contact"
+              data-contact-topic="Something's wrong right now"
               data-track="cta_click"
               data-track-link-text="Contact us now"
             >
@@ -342,8 +346,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <p class="lede packages__note">
               We're still settling our standard prices, so for now each engagement gets its own
               quote once we know what you run.{' '}
-              <a href={securityMailto('Springspot Security quote')}>Email us</a> and we'll scope it
-              with you.
+              <a href="#contact" data-contact-topic="Pricing and quotes">
+                Get in touch
+              </a>{' '}
+              and we'll scope it with you.
             </p>
           )}
           <div class="grid grid--3 packages">
@@ -367,7 +373,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 </ul>
                 <a
                   class={p.featured ? 'btn btn--green pkg__cta' : 'btn btn--ink-outline pkg__cta'}
-                  href={securityMailto(p.name)}
+                  href="#contact"
+                  data-contact-topic={p.name}
                   data-track="cta_click"
                   data-track-link-text={p.cta}
                 >
@@ -415,19 +422,121 @@ const pad = (n: number) => String(n).padStart(2, '0');
         </div>
       </section>
 
-      <!-- 9. CTA -->
-      <section id="contact" class="dark cta" aria-labelledby="contact-title" tabindex="-1">
-        <div class="wrap">
-          <h2 id="contact-title">Find your weak spots before someone else does.</h2>
-          <p class="lede">30 minutes, no cost, no sales script.</p>
-          <a
-            class="btn btn--green btn--lg"
-            href={securityMailto('Free 30-minute call')}
-            data-track="cta_click"
-            data-track-link-text="Book a free call"
+      <!-- 9. Contact -->
+      <section id="contact" class="dark contact" aria-labelledby="contact-title" tabindex="-1">
+        <div class="wrap two-col two-col--top">
+          <div class="contact__intro">
+            <p class="eyebrow">Get in touch</p>
+            <h2 id="contact-title">Find your weak spots before someone else does.</h2>
+            <p class="lede">
+              Tell us a little about your business and what's worrying you. We'll reply within one
+              business day to set up a free 30-minute call: no cost, no sales script.
+            </p>
+            <p class="contact__urgent">
+              <strong>Something wrong right now?</strong> Pick “Something's wrong right now” and
+              we'll look at it first.
+            </p>
+          </div>
+          <form
+            class="contact-form"
+            novalidate
+            data-contact-form
+            data-site="Springspot Security"
+            data-track-form={SECURITY_CONTACT_FORM.form_id}
+            data-track-form-name={SECURITY_CONTACT_FORM.form_name}
           >
-            Book a free call
-          </a>
+            <div data-fields>
+              <div class="field-row">
+                <div class="field">
+                  <label for="cf-first">First name</label>
+                  <input
+                    id="cf-first"
+                    name="first_name"
+                    type="text"
+                    autocomplete="given-name"
+                    required
+                    aria-describedby="cf-first-error"
+                  />
+                  <p
+                    class="field__error"
+                    id="cf-first-error"
+                    data-error-for="first_name"
+                    hidden
+                  ></p>
+                </div>
+                <div class="field">
+                  <label for="cf-last">
+                    Last name <span class="optional">(optional)</span>
+                  </label>
+                  <input id="cf-last" name="last_name" type="text" autocomplete="family-name" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="cf-email">Work email</label>
+                <input
+                  id="cf-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  required
+                  aria-describedby="cf-email-error"
+                />
+                <p class="field__error" id="cf-email-error" data-error-for="email" hidden></p>
+              </div>
+              <div class="field">
+                <label for="cf-topic">What's this about?</label>
+                <select id="cf-topic" name="topic">
+                  {CONTACT_TOPICS.map((topic) => (
+                    <option value={topic}>{topic}</option>
+                  ))}
+                </select>
+              </div>
+              <div class="field">
+                <label for="cf-message">Message</label>
+                <textarea
+                  id="cf-message"
+                  name="message"
+                  rows="5"
+                  required
+                  aria-describedby="cf-message-hint cf-message-error"
+                ></textarea>
+                <p class="field__hint" id="cf-message-hint">
+                  What you run (store platform, tools, team size) and what you'd like checked.
+                  Please don't include passwords or other secrets.
+                </p>
+                <p class="field__error" id="cf-message-error" data-error-for="message" hidden></p>
+              </div>
+              <div class="honeypot" aria-hidden="true">
+                <label>
+                  Leave this field empty
+                  <input
+                    type="text"
+                    name="company_website"
+                    tabindex="-1"
+                    autocomplete="off"
+                    data-honeypot
+                  />
+                </label>
+              </div>
+              <button class="btn btn--green btn--lg contact-form__submit" type="submit">
+                Send message
+              </button>
+              <p class="contact-form__status" role="status" data-status></p>
+              <div class="contact-form__failed" role="alert" tabindex="-1" data-failed hidden>
+                <p>
+                  That didn't send — sorry. Please try again, or email{' '}
+                  <a href={securityMailto('Springspot Security enquiry')}>{SECURITY.email}</a>.
+                </p>
+              </div>
+            </div>
+            <div class="contact-form__sent" tabindex="-1" data-sent hidden>
+              <h3>Thanks — message received.</h3>
+              <p>
+                We'll reply within one business day. In the meantime you can learn more at{' '}
+                <a href="https://www.willvinton.com/">willvinton.com</a>.
+              </p>
+            </div>
+          </form>
         </div>
       </section>
     </main>
@@ -455,6 +564,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </footer>
   </div>
 </BaseLayout>
+
+<script>
+  import '@/scripts/contact-form';
+</script>
 
 <style is:global>
   /* Only on this page: the section has its own fixed palette, light or dark OS theme. */
@@ -1041,18 +1154,146 @@ const pad = (n: number) => String(n).padStart(2, '0');
     width: 100%;
   }
 
-  /* ---- CTA + footer ---- */
-  .cta {
-    text-align: center;
-    padding-bottom: 72px;
+  /* ---- Contact ---- */
+  .contact__urgent {
+    margin-top: 24px;
+    padding: 14px 16px;
+    border-left: 3px solid var(--coral);
+    background: var(--card-navy);
+    border-radius: 0 8px 8px 0;
+    font-size: 16px;
   }
 
-  .cta p {
-    margin-inline: auto;
+  .contact__urgent strong {
+    color: var(--coral-text);
   }
 
-  .cta .btn {
-    margin-top: 28px;
+  .contact-form {
+    padding: clamp(20px, 4vw, 32px);
+    border: 1px solid var(--card-navy-border);
+    border-radius: 14px;
+    background: var(--card-navy);
+  }
+
+  .field-row {
+    display: grid;
+    gap: 0 16px;
+  }
+
+  @media (min-width: 560px) {
+    .field-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .field {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .field label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .optional {
+    font-weight: 400;
+    color: var(--muted-on-navy);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1.5px solid #4a5d74;
+    border-radius: 8px;
+    background: var(--navy);
+    color: #ffffff;
+    font: inherit;
+    font-size: 16px;
+  }
+
+  .field textarea {
+    min-height: 132px;
+    resize: vertical;
+  }
+
+  .field select {
+    appearance: none;
+    padding-right: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235bd69b' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+  }
+
+  .field :is(input, select, textarea):focus-visible {
+    outline: 3px solid var(--spring);
+    outline-offset: 1px;
+    border-color: var(--spring);
+  }
+
+  .field [aria-invalid='true'] {
+    border-color: var(--coral);
+  }
+
+  .field__hint {
+    font-size: 14px;
+    color: var(--muted-on-navy);
+  }
+
+  .field__error {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--coral-text);
+  }
+
+  .honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .contact-form__submit {
+    width: 100%;
+    margin-top: 4px;
+    cursor: pointer;
+  }
+
+  .contact-form__submit[aria-busy='true'] {
+    opacity: 0.7;
+    cursor: progress;
+  }
+
+  .contact-form__status:empty {
+    display: none;
+  }
+
+  .contact-form__status {
+    margin-top: 12px;
+    font-size: 15px;
+  }
+
+  .contact-form__failed {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border: 1px solid var(--coral);
+    border-radius: 8px;
+    font-size: 15px;
+  }
+
+  .contact-form__failed a,
+  .contact-form__sent a {
+    color: var(--spring);
+  }
+
+  .contact-form__sent h3 {
+    margin-bottom: 10px;
   }
 
   .foot {

@@ -121,3 +121,84 @@ export async function subscribe(
     return false;
   }
 }
+
+// ---- Contact forms ----
+//
+// Endpoint: Create Client Event, POST https://a.klaviyo.com/client/events
+// Docs: https://developers.klaviyo.com/en/reference/create_client_event
+//
+// A contact form is not a marketing sign-up, so it records an event instead of a
+// subscription: the profile (email, name) is created or updated with no consent change,
+// and the "Submitted Contact Form" metric triggers the alert flow that emails Will.
+// The same metric name is used by the willvinton.com forms (/contact-form.js there).
+
+export const KLAVIYO_EVENTS_ENDPOINT = 'https://a.klaviyo.com/client/events';
+export const CONTACT_METRIC = 'Submitted Contact Form';
+
+export interface ContactPerson {
+  email: string;
+  firstName: string;
+  lastName?: string;
+}
+
+/** Only the public site key is needed: an event goes to no list. */
+export function hasSiteKey(siteKey: string | undefined): siteKey is string {
+  return Boolean(siteKey?.trim());
+}
+
+/** The documented Create Client Event shape. Pure, so the tests can check it. */
+export function buildContactEventRequest(
+  siteKey: string,
+  person: ContactPerson,
+  properties: ProfileProperties,
+): KlaviyoRequest {
+  const profile: Record<string, string> = {
+    email: person.email.trim().toLowerCase(),
+    first_name: person.firstName.trim(),
+  };
+  const lastName = person.lastName?.trim();
+  if (lastName) profile.last_name = lastName;
+  return {
+    url: `${KLAVIYO_EVENTS_ENDPOINT}?company_id=${encodeURIComponent(siteKey.trim())}`,
+    headers: {
+      accept: 'application/vnd.api+json',
+      'content-type': 'application/vnd.api+json',
+      revision: KLAVIYO_REVISION,
+    },
+    body: {
+      data: {
+        type: 'event',
+        attributes: {
+          properties,
+          metric: { data: { type: 'metric', attributes: { name: CONTACT_METRIC } } },
+          profile: { data: { type: 'profile', attributes: profile } },
+        },
+      },
+    },
+  };
+}
+
+/** Send a contact form. `true` on success (202), `false` on any failure; never throws. */
+export async function sendContactEvent(
+  siteKey: string,
+  person: ContactPerson,
+  properties: ProfileProperties,
+): Promise<boolean> {
+  const request = buildContactEventRequest(siteKey, person, properties);
+  try {
+    const response = await fetch(request.url, {
+      method: 'POST',
+      headers: request.headers,
+      body: JSON.stringify(request.body),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (!response.ok) {
+      console.error(`Klaviyo contact event failed: HTTP ${response.status}`, await response.text());
+      return false;
+    }
+    return true;
+  } catch (error) {
+    console.error('Klaviyo contact event failed', error);
+    return false;
+  }
+}
