@@ -8,7 +8,7 @@ export const SECURITY = {
    * instead of a price. Set to false once the prices below are real.
    */
   quoting: true,
-  /** Where every contact button sends people. */
+  /** Shown only if the contact form can't send, as the fallback. */
   email: 'wvinton.ecom@gmail.com',
   prices: {
     spotCheck: '[YOUR PRICE]',
@@ -24,11 +24,25 @@ export const SECURITY = {
   },
 } as const;
 
-/** A mailto: link to the Security inbox, with an optional subject line. */
+/** A mailto: link to the Security inbox (the form's fallback), with an optional subject line. */
 export function securityMailto(subject?: string): string {
   const query = subject ? `?subject=${encodeURIComponent(subject)}` : '';
   return `mailto:${SECURITY.email}${query}`;
 }
+
+/**
+ * "What's this about?" options on the contact form. The page's CTAs pre-pick one with
+ * data-contact-topic, so keep the package names here in step with the Packages section.
+ */
+export const CONTACT_TOPICS = [
+  'Free 30-minute call',
+  'Spot Check',
+  'Full Ecosystem Review',
+  'Ongoing Advisor',
+  "Something's wrong right now",
+  'Pricing and quotes',
+  'Something else',
+] as const;
 
 /** Header nav: in-page anchors, in page order. */
 export const SECURITY_NAV = [

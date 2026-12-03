@@ -70,3 +70,42 @@ test('emails are trimmed and lowercased', () => {
   const req = buildSubscriptionRequest({ siteKey: 'K', listId: 'L' }, '  Op@Example.COM ', {});
   assert.equal(req.body.data.attributes.profile.data.attributes.email, 'op@example.com');
 });
+
+test('contact event request matches the Create Client Event shape', async () => {
+  const { buildContactEventRequest, CONTACT_METRIC, hasSiteKey } =
+    await import('../src/lib/klaviyo.ts');
+  assert.equal(hasSiteKey(undefined), false);
+  assert.equal(hasSiteKey(' '), false);
+  assert.equal(hasSiteKey('ABC123'), true);
+
+  const req = buildContactEventRequest(
+    ' ABC123 ',
+    { email: ' Op@Example.com ', firstName: ' Sam ', lastName: ' Lee ' },
+    { site: 'Springspot Security', form_id: 'security_contact', message: 'Hi' },
+  );
+  assert.equal(req.url, 'https://a.klaviyo.com/client/events?company_id=ABC123');
+  assert.equal(req.headers.revision, '2026-01-15');
+  assert.equal(req.headers['content-type'], 'application/vnd.api+json');
+  const attrs = req.body.data.attributes;
+  assert.equal(req.body.data.type, 'event');
+  assert.equal(attrs.metric.data.attributes.name, CONTACT_METRIC);
+  assert.equal(CONTACT_METRIC, 'Submitted Contact Form');
+  assert.deepEqual(attrs.profile.data.attributes, {
+    email: 'op@example.com',
+    first_name: 'Sam',
+    last_name: 'Lee',
+  });
+  assert.equal(attrs.properties.form_id, 'security_contact');
+  // A contact form never changes marketing consent.
+  assert.equal(JSON.stringify(req.body).includes('subscriptions'), false);
+});
+
+test('contact event leaves out an empty last name', async () => {
+  const { buildContactEventRequest } = await import('../src/lib/klaviyo.ts');
+  const req = buildContactEventRequest(
+    'ABC',
+    { email: 'a@b.co', firstName: 'A', lastName: ' ' },
+    {},
+  );
+  assert.equal('last_name' in req.body.data.attributes.profile.data.attributes, false);
+});
