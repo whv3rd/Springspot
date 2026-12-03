@@ -77,6 +77,6 @@ The `site` URL in `astro.config.mjs` is a placeholder (`https://springspot.pages
 
 A self-contained landing page for the security consultancy, served at `/springspot/security/` on willvinton.com. It has its own header, footer, fonts and palette (`BaseLayout` with `chrome={false}`) but still gets the site's metadata, JSON-LD and sitemap entry.
 
-- **Placeholders:** the prices and contact email are in `src/lib/security.ts` (`[YOUR PRICE]`, `[YOUR EMAIL]`). Every contact button is a `mailto:` built from that email.
+- **Settings:** `src/lib/security.ts` holds the contact email (every contact button is a `mailto:` built from it), the prices (still `[YOUR PRICE]` placeholders) and `quoting`. While `quoting` is true, a note at the top and under Packages says pricing is being finalized and each engagement is quoted individually, and each package shows its `quotes` line instead of a price. Fill in the prices and turn `quoting` off once they're set.
 - **Positioning:** it's consulting. Copy must never imply certification, 24/7 monitoring, forensics, or compliance sign-off.
 - **The family:** both footers link the Springspot sites to each other (`FAMILY_NAV` in `src/lib/nav.ts`). Links to Labs and willvinton.com are absolute, because the deploy prefixes every root-relative link with `/springspot`.

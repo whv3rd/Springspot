@@ -1,15 +1,26 @@
-// Springspot Security (/security): the placeholders to fill in before the page is shared,
-// in one place. Keep the bracketed values exactly as written until the real ones are
-// decided; the page renders them as-is.
+// Springspot Security (/security): its settings in one place. The prices are still
+// placeholders; while `quoting` is on, the page quotes each engagement instead.
 
 export const SECURITY = {
+  /**
+   * While pricing is being finalized: a note at the top of the page and under Packages
+   * says each engagement is quoted for now, and each package shows its quote line
+   * instead of a price. Set to false once the prices below are real.
+   */
+  quoting: true,
   /** Where every contact button sends people. */
-  email: '[YOUR EMAIL]',
+  email: 'wvinton.ecom@gmail.com',
   prices: {
     spotCheck: '[YOUR PRICE]',
     fullReview: '[YOUR PRICE]',
     /** Shown with " / month" after it. */
     advisor: '[YOUR PRICE]',
+  },
+  /** Shown in place of each price while `quoting` is on. */
+  quotes: {
+    spotCheck: 'Quoted per project',
+    fullReview: 'Quoted per project',
+    advisor: 'Quoted monthly',
   },
 } as const;
 

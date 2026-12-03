@@ -1,7 +1,7 @@
 ---
 // Springspot Security: a self-contained landing page for the security consultancy.
 // It brings its own header, footer, fonts and palette, so the main site chrome is off.
-// Placeholders (prices, email) live in src/lib/security.ts.
+// Settings (build mode, email, prices) live in src/lib/security.ts.
 //
 // Positioning guardrail: this is consulting. Never imply certification, 24/7 monitoring,
 // forensics, or compliance sign-off. See the "What we are — and aren't" card.
@@ -88,6 +88,7 @@ const packages = [
     name: 'Spot Check',
     summary: 'A fast read on where you stand.',
     price: SECURITY.prices.spotCheck,
+    quote: SECURITY.quotes.spotCheck,
     per: '',
     items: [
       'External vulnerability scan',
@@ -102,6 +103,7 @@ const packages = [
     name: 'Full Ecosystem Review',
     summary: 'Everything you run, mapped and rated.',
     price: SECURITY.prices.fullReview,
+    quote: SECURITY.quotes.fullReview,
     per: '',
     items: [
       'Everything in Spot Check',
@@ -117,6 +119,7 @@ const packages = [
     name: 'Ongoing Advisor',
     summary: 'A security lead on call, part-time.',
     price: SECURITY.prices.advisor,
+    quote: SECURITY.quotes.advisor,
     per: ' / month',
     items: [
       'Monthly check-in & roadmap',
@@ -140,6 +143,22 @@ const pad = (n: number) => String(n).padStart(2, '0');
   fonts={FONTS}
 >
   <div class="sec">
+    {SECURITY.quoting && (
+      <aside class="notice" aria-label="Pricing">
+        <p class="wrap">
+          <strong>We're finalizing our pricing.</strong> Until then, every engagement is scoped and
+          quoted individually. Email{' '}
+          <a
+            href={securityMailto('Springspot Security enquiry')}
+            data-track="cta_click"
+            data-track-link-text="Pricing notice email"
+          >
+            {SECURITY.email}
+          </a>{' '}
+          for details, or learn more at <a href="https://www.willvinton.com/">willvinton.com</a>.
+        </p>
+      </aside>
+    )}
     <header class="top dark">
       <div class="wrap top__inner">
         <SecurityLogo href="#main" />
@@ -314,17 +333,33 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <!-- 7. Packages -->
       <section id="packages" class="alt" aria-labelledby="packages-title">
         <div class="wrap">
-          <h2 id="packages-title">Fixed scope. Fixed price. No retainer required.</h2>
+          <h2 id="packages-title">
+            {SECURITY.quoting
+              ? 'Fixed scope. No retainer required.'
+              : 'Fixed scope. Fixed price. No retainer required.'}
+          </h2>
+          {SECURITY.quoting && (
+            <p class="lede packages__note">
+              We're still settling our standard prices, so for now each engagement gets its own
+              quote once we know what you run.{' '}
+              <a href={securityMailto('Springspot Security quote')}>Email us</a> and we'll scope it
+              with you.
+            </p>
+          )}
           <div class="grid grid--3 packages">
             {packages.map((p) => (
               <article class={p.featured ? 'card card--dark pkg' : 'card card--light pkg'}>
                 {p.featured && <p class="eyebrow">Most complete</p>}
                 <h3>{p.name}</h3>
                 <p class="pkg__summary">{p.summary}</p>
-                <p class="pkg__price">
-                  {p.price}
-                  {p.per && <span class="pkg__per">{p.per}</span>}
-                </p>
+                {SECURITY.quoting ? (
+                  <p class="pkg__price pkg__price--quote">{p.quote}</p>
+                ) : (
+                  <p class="pkg__price">
+                    {p.price}
+                    {p.per && <span class="pkg__per">{p.per}</span>}
+                  </p>
+                )}
                 <ul class="checks">
                   {p.items.map((item) => (
                     <li>{item}</li>
@@ -637,6 +672,31 @@ const pad = (n: number) => String(n).padStart(2, '0');
     color: #ffffff;
   }
 
+  /* ---- Pricing notice ---- */
+  .notice {
+    background: var(--callout);
+    color: var(--ink);
+    border-bottom: 1px solid var(--card-border);
+    font-size: 15px;
+  }
+
+  .notice p {
+    max-width: 1200px;
+    padding-block: 12px;
+  }
+
+  .notice a {
+    color: var(--green-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+
+  .notice a:hover {
+    color: var(--ink);
+  }
+
   /* ---- Header ---- */
   .top {
     border-bottom: 1px solid var(--card-navy-border);
@@ -935,6 +995,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
     flex-direction: column;
   }
 
+  .packages__note a {
+    color: var(--green-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
   .pkg h3 {
     font-size: 24px;
   }
@@ -949,6 +1016,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     font-size: 30px;
     font-weight: 700;
     color: var(--ink);
+  }
+
+  .pkg__price--quote {
+    font-size: 22px;
   }
 
   .card--dark .pkg__price {
