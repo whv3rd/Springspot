@@ -109,3 +109,31 @@ test('contact event leaves out an empty last name', async () => {
   );
   assert.equal('last_name' in req.body.data.attributes.profile.data.attributes, false);
 });
+
+test('newsletter signup sets its source and first name', async () => {
+  const { buildSubscriptionRequest, newsletterSource } = await import('../src/lib/klaviyo.ts');
+  const request = buildSubscriptionRequest(
+    { siteKey: 'AbC123', listId: 'XyZ789' },
+    ' Jo@Example.com ',
+    { signup_location: 'blog' },
+    newsletterSource('blog'),
+    { first_name: ' Jo ' },
+  );
+  const { attributes } = request.body.data;
+  assert.equal(attributes.custom_source, 'springspot - newsletter blog');
+  assert.equal(attributes.profile.data.attributes.first_name, 'Jo');
+  assert.equal(attributes.profile.data.attributes.email, 'jo@example.com');
+  assert.deepEqual(attributes.profile.data.attributes.properties, { signup_location: 'blog' });
+});
+
+test('newsletter signup leaves out an empty first name', async () => {
+  const { buildSubscriptionRequest, newsletterSource } = await import('../src/lib/klaviyo.ts');
+  const request = buildSubscriptionRequest(
+    { siteKey: 'AbC123', listId: 'XyZ789' },
+    'jo@example.com',
+    {},
+    newsletterSource('home'),
+    { first_name: '  ' },
+  );
+  assert.equal('first_name' in request.body.data.attributes.profile.data.attributes, false);
+});

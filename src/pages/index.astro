@@ -7,6 +7,7 @@ import AccessBadge from '@/components/AccessBadge.astro';
 import Button from '@/components/Button.astro';
 import CheckpointList from '@/components/CheckpointList.astro';
 import HeroSpring from '@/components/HeroSpring.astro';
+import Newsletter from '@/components/Newsletter.astro';
 import PostList from '@/components/PostList.astro';
 import { getPublishedPosts } from '@/lib/blog';
 import { PART_ACCESS, PART_LABELS, PARTS } from '@/lib/path';
@@ -164,6 +165,8 @@ const latest = (await getPublishedPosts()).slice(0, 3);
         </div>
       </section>
     )}
+
+    <Newsletter location="home" />
 
     <section class="band band--quiet" aria-labelledby="startup-title">
       <p class="eyebrow">Springspot Startup</p>

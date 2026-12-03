@@ -9,6 +9,7 @@ import Button from '@/components/Button.astro';
 import { authorInfo, authorPath, getPostAuthor } from '@/lib/authors';
 import { formatDate, getPublishedPosts } from '@/lib/blog';
 import { PILLAR_LABELS } from '@/lib/path';
+import Newsletter from '@/components/Newsletter.astro';
 import PostList from '@/components/PostList.astro';
 import { blogPostingSchema, faqSchema, pageUrl, personSchema } from '@/lib/schema';
 import { postCard } from '@/lib/social-cards';
@@ -167,6 +168,12 @@ const related = [
         </dl>
       </section>
     ) : null}
+
+    <Newsletter
+      location="post"
+      title="Liked this? Get the next one by email"
+      lede="New posts and playbooks from running stores on connected systems, sent when they're published. No hype. Unsubscribe anytime."
+    />
 
     {related.length > 0 && (
       <section class="related" aria-labelledby="related-title">
