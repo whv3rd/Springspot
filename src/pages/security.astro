@@ -496,7 +496,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 <textarea
                   id="cf-message"
                   name="message"
-                  rows="5"
+                  rows="3"
                   required
                   aria-describedby="cf-message-hint cf-message-error"
                 ></textarea>
@@ -518,7 +518,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                   />
                 </label>
               </div>
-              <button class="btn btn--green btn--lg contact-form__submit" type="submit">
+              <button class="btn btn--green contact-form__submit" type="submit">
                 Send message
               </button>
               <p class="contact-form__status" role="status" data-status></p>
@@ -530,11 +530,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
               </div>
             </div>
             <div class="contact-form__sent" tabindex="-1" data-sent hidden>
-              <h3>Thanks — message received.</h3>
-              <p>
-                We'll reply within one business day. In the meantime you can learn more at{' '}
-                <a href="https://www.willvinton.com/">willvinton.com</a>.
-              </p>
+              <span class="tick" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+                </svg>
+              </span>
+              <h3>Submitted</h3>
+              <p>Thanks for getting in touch. We'll reach out within one business day.</p>
             </div>
           </form>
         </div>
@@ -1169,7 +1171,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .contact-form {
-    padding: clamp(20px, 4vw, 32px);
+    max-width: 34rem;
+    padding: clamp(16px, 3vw, 24px);
     border: 1px solid var(--card-navy-border);
     border-radius: 14px;
     background: var(--card-navy);
@@ -1177,10 +1180,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   .field-row {
     display: grid;
-    gap: 0 16px;
+    gap: 0 12px;
   }
 
-  @media (min-width: 560px) {
+  @media (min-width: 340px) {
     .field-row {
       grid-template-columns: 1fr 1fr;
     }
@@ -1188,12 +1191,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   .field {
     display: grid;
-    gap: 6px;
-    margin-bottom: 18px;
+    gap: 4px;
+    margin-bottom: 12px;
   }
 
   .field label {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
     color: #ffffff;
   }
@@ -1207,8 +1210,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .field select,
   .field textarea {
     width: 100%;
-    min-height: 48px;
-    padding: 10px 12px;
+    min-height: 42px;
+    padding: 8px 12px;
     border: 1.5px solid #4a5d74;
     border-radius: 8px;
     background: var(--navy);
@@ -1218,7 +1221,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .field textarea {
-    min-height: 132px;
+    min-height: 92px;
     resize: vertical;
   }
 
@@ -1241,12 +1244,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .field__hint {
-    font-size: 14px;
+    font-size: 13px;
     color: var(--muted-on-navy);
   }
 
   .field__error {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
     color: var(--coral-text);
   }
@@ -1292,8 +1295,65 @@ const pad = (n: number) => String(n).padStart(2, '0');
     color: var(--spring);
   }
 
+  .contact-form__sent {
+    padding: 12px 8px;
+    text-align: center;
+    color: var(--muted-on-navy);
+  }
+
+  .contact-form__sent:focus {
+    outline: none;
+  }
+
   .contact-form__sent h3 {
-    margin-bottom: 10px;
+    margin-bottom: 4px;
+    color: #ffffff;
+  }
+
+  .tick {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--spring) 18%, transparent);
+    color: var(--spring);
+  }
+
+  .tick svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tick {
+      animation: tick-pop 0.35s ease-out;
+    }
+
+    .tick path {
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      animation: tick-draw 0.35s 0.2s ease-out forwards;
+    }
+
+    @keyframes tick-pop {
+      from {
+        transform: scale(0.6);
+        opacity: 0;
+      }
+    }
+
+    @keyframes tick-draw {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
   }
 
   .foot {
