@@ -106,3 +106,32 @@ test('a post is live once its date arrives, and never as a draft', () => {
   assert.equal(isLive({ draft: false, date: new Date('2026-12-08') }, now), false);
   assert.equal(isLive({ draft: true, date: new Date('2026-12-01') }, now), false);
 });
+
+test('posts link only to posts that are live by the same date', () => {
+  // A scheduled post linking to a later one would be a broken link until the later one goes live.
+  const meta = new Map(
+    readdirSync(blogDir)
+      .filter((f) => /\.mdx?$/.test(f))
+      .map((file) => {
+        const source = readFileSync(new URL(file, blogDir), 'utf8');
+        const front = source.split(/^---$/m)[1];
+        return [
+          file.replace(/\.mdx?$/, ''),
+          {
+            date: front.match(/^date:\s*(\S+)/m)[1],
+            draft: /^draft:\s*true/m.test(front),
+            links: [...source.matchAll(/\]\(\/blog\/([a-z0-9-]+)\/?\)/g)].map((m) => m[1]),
+          },
+        ];
+      }),
+  );
+  for (const [slug, post] of meta) {
+    if (post.draft) continue;
+    for (const target of post.links) {
+      const to = meta.get(target);
+      assert.ok(to, `${slug} links to missing post ${target}`);
+      assert.ok(!to.draft, `${slug} links to draft ${target}`);
+      assert.ok(to.date <= post.date, `${slug} (${post.date}) links to ${target} (${to.date})`);
+    }
+  }
+});

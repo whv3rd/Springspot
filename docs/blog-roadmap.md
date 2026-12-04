@@ -26,7 +26,7 @@ Every post has three kinds of label, all from `src/lib/topics.ts`:
 
 The **pillar** (diary, teardown, playbook, shift) stays: it says what _kind_ of post it is, while the topic says what it's _about_.
 
-**Scheduling:** a post dated in the future stays hidden (no page, feed or sitemap entry) until the first build on or after its date. The deploy rebuilds every morning, so a merged post goes live on its date with nothing else to do.
+**Scheduling:** a post dated in the future stays hidden (no page, feed or sitemap entry) until the first build on or after its date. The deploy rebuilds every morning, so a merged post goes live on its date with nothing else to do. To review scheduled posts locally before then, build with `SHOW_SCHEDULED=1 npm run build`.
 
 ## Pillars
 

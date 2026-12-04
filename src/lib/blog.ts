@@ -14,9 +14,13 @@ export function formatDate(date: Date): string {
   return DATE_FORMAT.format(date);
 }
 
+// SHOW_SCHEDULED=1 at build time shows scheduled posts too, for reviewing them before
+// their date (e.g. `SHOW_SCHEDULED=1 npm run build`). Never set it on the production deploy.
+const SHOW_SCHEDULED = import.meta.env.SHOW_SCHEDULED === '1';
+
 /** Published posts, newest first. Drafts and scheduled posts never get a route. */
 export async function getPublishedPosts() {
-  const now = new Date();
+  const now = SHOW_SCHEDULED ? new Date(8.64e15) : new Date();
   const posts = await getCollection('blog', ({ data }) => isLive(data, now));
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
