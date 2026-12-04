@@ -3,6 +3,8 @@ title: Who I am, and why I'm building Springspot
 description: Eighteen years in ecommerce across Shopify, Magento and Salesforce, and why I think the operating model is about to change.
 date: 2026-09-22
 pillar: diary
+topic: operator
+tags: [operating-model, shopify]
 takeaways:
   - 'Will Vinton has worked in ecommerce for about 18 years, deeply on Shopify, Magento and Salesforce Commerce.'
   - 'His consulting work has been behind more than $1.5 billion in realized ecommerce revenue.'

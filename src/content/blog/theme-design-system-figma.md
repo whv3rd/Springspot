@@ -3,6 +3,8 @@ title: 'Start with a theme, build the system, then just talk'
 description: How a flexible base theme, a real component library and the Figma MCP can put a non-designer in the seat of an experienced UI/UX designer.
 date: 2026-10-20
 pillar: shift
+topic: design-system
+tags: [design-system, figma, mcp, page-templates]
 takeaways:
   - "Start from a base theme that's flexible enough for your ecommerce and conversion goals, not one that matches your brand perfectly today."
   - 'Build it out as a component library, and set up the style guide and design system at the very beginning.'

@@ -1,0 +1,58 @@
+---
+import { TAG_LABELS, tagHref, type Tag } from '@/lib/topics';
+
+interface Props {
+  tags: readonly Tag[];
+  /** Counts shown next to each tag, e.g. on the blog index. */
+  counts?: Partial<Record<Tag, number>>;
+  label?: string;
+}
+
+const { tags, counts, label = 'Tags' } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <ul class="tag-list" aria-label={label}>
+    {tags.map((tag) => (
+      <li>
+        <a class="tag" href={tagHref(tag)} data-track-auto="off">
+          <span aria-hidden="true">#</span>
+          {TAG_LABELS[tag]}
+          {counts?.[tag] !== undefined && <span class="tag__count">{counts[tag]}</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.25em;
+    padding: 0.2em 0.6em;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    text-decoration: none;
+  }
+
+  .tag:hover {
+    color: var(--color-text);
+    border-color: var(--color-border-strong);
+  }
+
+  .tag__count {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+</style>

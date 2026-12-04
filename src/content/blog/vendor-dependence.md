@@ -3,6 +3,8 @@ title: The real cost of vendor dependence
 description: Most ecommerce teams don't pay for vendors so much as they pay for waiting. Here's why that matters more than the invoice.
 date: 2026-10-15
 pillar: shift
+topic: stack
+tags: [vendor-dependence, costs]
 takeaways:
   - 'The biggest cost of agencies and freelancers is usually waiting, not the invoice.'
   - "When every change goes through someone else's queue, the business moves at the pace of its slowest dependency."

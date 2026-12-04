@@ -3,6 +3,8 @@ title: 'The Springspot concept applies to development, too'
 description: Once your theme and design system are in place, the same foundation-first approach works for building and developing on Shopify, WordPress, Magento and more.
 date: 2026-11-03
 pillar: shift
+topic: build-qa
+tags: [ai-development, shopify, github]
 draft: true
 ---
 

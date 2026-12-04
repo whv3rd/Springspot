@@ -1,0 +1,183 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BrandText from '@/components/BrandText.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import Button from '@/components/Button.astro';
+import Newsletter from '@/components/Newsletter.astro';
+import PostList from '@/components/PostList.astro';
+import TagList from '@/components/TagList.astro';
+import TopicGlyph from '@/components/TopicGlyph.astro';
+import TopicGrid from '@/components/TopicGrid.astro';
+import { getPublishedPosts, postsInTopic, tagCounts } from '@/lib/blog';
+import { TRACK_INFO, trackHref } from '@/lib/path';
+import { blogSchema, pageUrl } from '@/lib/schema';
+import { TOPIC_INFO, TOPICS, topicHref, topicStyle } from '@/lib/topics';
+
+// One page per topic that has at least one live post.
+export const getStaticPaths = (async () => {
+  const posts = await getPublishedPosts();
+  return TOPICS.filter((topic) => postsInTopic(posts, topic).length > 0).map((topic) => ({
+    params: { topic },
+    props: { topic, posts },
+  }));
+}) satisfies GetStaticPaths;
+
+const { topic, posts } = Astro.props;
+const info = TOPIC_INFO[topic];
+const inTopic = postsInTopic(posts, topic);
+const tags = tagCounts(inTopic);
+const others = TOPICS.filter((t) => t !== topic)
+  .map((t) => ({ topic: t, count: postsInTopic(posts, t).length }))
+  .filter((t) => t.count > 0);
+const track = info.track && { href: trackHref(info.track), title: TRACK_INFO[info.track].title };
+
+const site = Astro.site!;
+const base = import.meta.env.BASE_URL;
+const path = topicHref(topic);
+const schema = [
+  blogSchema({
+    url: pageUrl(path, site, base),
+    name: `${info.label}: Springspot AI blog`,
+    description: info.description,
+    siteUrl: pageUrl('/', site, base),
+    posts: inTopic.map((post) => ({
+      url: pageUrl(`/blog/${post.id}`, site, base),
+      title: post.data.title,
+      date: post.data.date,
+      updated: post.data.updated,
+    })),
+  }),
+];
+---
+
+<BaseLayout
+  title={`${info.label}: posts and playbooks`}
+  description={info.description}
+  pageType="CollectionPage"
+  mainEntity={`${pageUrl(path, site, base)}#blog`}
+  schema={schema}
+  breadcrumbs={[
+    { name: 'Blog', path: '/blog' },
+    { name: info.label, path },
+  ]}
+>
+  <div class="container page topic-page" style={topicStyle(topic)}>
+    <Breadcrumb items={[{ label: 'Blog', href: '/blog' }, { label: info.short }]} />
+    <header class="topic-hero">
+      <TopicGlyph topic={topic} size={200} class="topic-hero__mark" />
+      <p class="topic-hero__kicker">{info.kicker}</p>
+      <h1 class="topic-hero__title">{info.label}</h1>
+      <p class="topic-hero__lede">
+        <BrandText text={info.description} />
+      </p>
+      <p class="topic-hero__count">
+        {inTopic.length} {inTopic.length === 1 ? 'post' : 'posts'}
+      </p>
+      {track && (
+        <div class="actions">
+          <Button href={track.href} variant="secondary">
+            {`Path: ${track.title}`}
+          </Button>
+        </div>
+      )}
+    </header>
+
+    <section aria-labelledby="topic-posts">
+      <h2 id="topic-posts" class="visually-hidden">
+        Posts
+      </h2>
+      <PostList posts={inTopic} headingLevel={3} hideTopic />
+    </section>
+
+    {tags.length > 0 && (
+      <section aria-labelledby="topic-tags">
+        <h2 id="topic-tags" class="section-title">
+          Tags in this topic
+        </h2>
+        <TagList
+          tags={tags.map((t) => t.tag)}
+          counts={Object.fromEntries(tags.map((t) => [t.tag, t.count]))}
+        />
+      </section>
+    )}
+
+    {others.length > 0 && (
+      <section aria-labelledby="other-topics">
+        <h2 id="other-topics" class="section-title">
+          Other topics
+        </h2>
+        <TopicGrid topics={others} />
+      </section>
+    )}
+
+    <Newsletter
+      location="blog"
+      title="Get new posts by email"
+      lede="New posts and playbooks from running stores on connected systems, sent when they're published. No hype. Unsubscribe anytime."
+    />
+  </div>
+</BaseLayout>
+
+<style>
+  .topic-page {
+    --color-accent: var(--topic);
+    --color-accent-hover: color-mix(in srgb, var(--topic) 75%, var(--color-text));
+  }
+
+  .topic-hero {
+    position: relative;
+    padding: var(--space-7) var(--space-6);
+    background: var(--topic-soft);
+    border: 1px solid color-mix(in srgb, var(--topic) 25%, var(--color-border));
+    border-top: 6px solid var(--topic);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .topic-hero > :not(:global(.topic-hero__mark)) {
+    position: relative;
+  }
+
+  :global(.topic-hero__mark) {
+    position: absolute;
+    right: -1rem;
+    bottom: -2rem;
+    color: var(--topic);
+    opacity: 0.12;
+    pointer-events: none;
+  }
+
+  .topic-hero__kicker {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--topic);
+  }
+
+  .topic-hero__title {
+    max-width: 22ch;
+    margin-top: var(--space-2);
+    font-size: var(--text-2xl);
+  }
+
+  .topic-hero__lede {
+    max-width: 55ch;
+    margin-top: var(--space-3);
+    font-family: var(--font-serif);
+    font-size: var(--text-prose);
+    color: var(--color-text-muted);
+  }
+
+  .topic-hero__count {
+    margin-top: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--topic);
+  }
+
+  .topic-hero .actions {
+    margin-top: var(--space-4);
+  }
+</style>

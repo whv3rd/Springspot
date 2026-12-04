@@ -7,10 +7,15 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import Button from '@/components/Button.astro';
 import { authorInfo, authorPath, getPostAuthor } from '@/lib/authors';
-import { formatDate, getPublishedPosts } from '@/lib/blog';
+import { formatDate, getPublishedPosts, seriesParts } from '@/lib/blog';
 import { PILLAR_LABELS } from '@/lib/path';
 import Newsletter from '@/components/Newsletter.astro';
 import PostList from '@/components/PostList.astro';
+import TagList from '@/components/TagList.astro';
+import TopicBadge from '@/components/TopicBadge.astro';
+import TopicGlyph from '@/components/TopicGlyph.astro';
+import { SERIES_INFO, TAG_LABELS, TOPIC_INFO, topicHref, topicStyle } from '@/lib/topics';
+import { trackHref, TRACK_INFO } from '@/lib/path';
 import { blogPostingSchema, faqSchema, pageUrl, personSchema } from '@/lib/schema';
 import { postCard } from '@/lib/social-cards';
 
@@ -21,7 +26,10 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { post, posts } = Astro.props;
-const { title, description, date, updated, pillar, takeaways, faq, gate } = post.data;
+const { title, description, date, updated, pillar, topic, tags, series, takeaways, faq, gate } =
+  post.data;
+const topicInfo = TOPIC_INFO[topic];
+const parts = series ? seriesParts(posts, series.name) : [];
 const { Content } = await render(post);
 
 const author = await getPostAuthor(post.data.author);
@@ -29,12 +37,12 @@ const site = Astro.site!;
 const base = import.meta.env.BASE_URL;
 const info = authorInfo(author, site, base);
 const url = pageUrl(`/blog/${post.id}`, site, base);
-const section = PILLAR_LABELS[pillar];
+const section = topicInfo.label;
 
 const card = postCard(post.id);
 const image = card && {
   src: card.src,
-  alt: `${title}. ${section}, by ${author.data.name}.`,
+  alt: `${title}. ${topicInfo.label}, by ${author.data.name}.`,
   width: card.width,
   height: card.height,
 };
@@ -57,19 +65,27 @@ const schema = [
     author: info,
     siteUrl: pageUrl('/', site, base),
     images: card ? [new URL(card.src, site).href] : undefined,
+    keywords: tags.map((tag) => TAG_LABELS[tag]),
     wordCount,
   }),
   personSchema(info),
   ...(faq?.length ? [faqSchema(faq, url)] : []),
 ];
 
-// Related reading: same pillar first, then the newest posts. Keeps every post a click
-// or two from the rest, for readers and for crawlers.
-const others = posts.filter((p) => p.id !== post.id);
+// Related reading: same topic first, then shared tags, then the newest posts. Keeps every
+// post a click or two from the rest, for readers and for crawlers.
+const others = posts.filter((p) => p.id !== post.id && p.data.series?.name !== series?.name);
+const shared = (p: (typeof posts)[number]) => p.data.tags.filter((t) => tags.includes(t)).length;
 const related = [
-  ...others.filter((p) => p.data.pillar === pillar),
-  ...others.filter((p) => p.data.pillar !== pillar),
+  ...others.filter((p) => p.data.topic === topic),
+  ...others
+    .filter((p) => p.data.topic !== topic && shared(p) > 0)
+    .sort((a, b) => shared(b) - shared(a)),
+  ...others.filter((p) => p.data.topic !== topic && shared(p) === 0),
 ].slice(0, 3);
+const track = topicInfo.track
+  ? { href: trackHref(topicInfo.track), title: TRACK_INFO[topicInfo.track].title }
+  : null;
 ---
 
 <BaseLayout
@@ -79,15 +95,24 @@ const related = [
   schema={schema}
   breadcrumbs={[
     { name: 'Blog', path: '/blog' },
+    { name: topicInfo.label, path: topicHref(topic) },
     { name: title, path: `/blog/${post.id}` },
   ]}
   image={image}
   article={{ published: date, modified: updated, section, authorUrl: info.url }}
 >
-  <article class="container page">
-    <Breadcrumb items={[{ label: 'Blog', href: '/blog' }, { label: title }]} />
-    <header>
+  <article class="container page post" style={topicStyle(topic)} data-topic={topic}>
+    <Breadcrumb
+      items={[
+        { label: 'Blog', href: '/blog' },
+        { label: topicInfo.short, href: topicHref(topic) },
+        { label: title },
+      ]}
+    />
+    <header class="post-hero">
+      <TopicGlyph topic={topic} size={220} class="post-hero__mark" />
       <p class="post-meta">
+        <TopicBadge topic={topic} full />
         <span class="post-meta__pillar">{PILLAR_LABELS[pillar]}</span>
         <time datetime={date.toISOString()}>{formatDate(date)}</time>
         {updated && (
@@ -96,6 +121,11 @@ const related = [
           </span>
         )}
       </p>
+      {series && (
+        <p class="post-series">
+          {SERIES_INFO[series.name].label} · Part {series.part}
+        </p>
+      )}
       <h1 class="post-title">{title}</h1>
       <p class="post-lede">{description}</p>
       <a class="byline" href={authorPath(author.id)} rel="author">
@@ -141,6 +171,39 @@ const related = [
       <Content />
     </div>
 
+    <footer class="post-foot">
+      <TagList tags={tags} label="Post tags" />
+      <p class="post-foot__topic">
+        Filed under <a href={topicHref(topic)}>{topicInfo.label}</a>
+        {track && (
+          <>
+            {' '}
+            · Go deeper in the Path: <a href={track.href}>{track.title}</a>
+          </>
+        )}
+      </p>
+    </footer>
+
+    {parts.length > 1 && series && (
+      <nav class="series" aria-labelledby="series-title">
+        <h2 id="series-title" class="series__title">
+          {SERIES_INFO[series.name].label}
+        </h2>
+        <p class="series__lede">{SERIES_INFO[series.name].description}</p>
+        <ol class="series__list">
+          {parts.map((part) => (
+            <li>
+              {part.id === post.id ? (
+                <span aria-current="page">{part.data.title}</span>
+              ) : (
+                <a href={`/blog/${part.id}`}>{part.data.title}</a>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+
     {gate === 'stack-breakdown' && (
       <div class="post-gate">
         <StackBreakdown id="post-stack" />
@@ -178,7 +241,7 @@ const related = [
     {related.length > 0 && (
       <section class="related" aria-labelledby="related-title">
         <h2 id="related-title" class="section-title">
-          Keep reading
+          More like this
         </h2>
         <PostList posts={related} headingLevel={3} />
       </section>
@@ -199,7 +262,88 @@ const related = [
 </BaseLayout>
 
 <style>
+  /* The post takes its topic's colour: links, takeaways and badges follow it. */
+  .post {
+    --color-accent: var(--topic);
+    --color-accent-hover: color-mix(in srgb, var(--topic) 75%, var(--color-text));
+  }
+
+  .post-hero {
+    position: relative;
+    max-width: none;
+    padding: var(--space-6) var(--space-6) var(--space-6) var(--space-6);
+    background: var(--topic-soft);
+    border: 1px solid color-mix(in srgb, var(--topic) 25%, var(--color-border));
+    border-top: 6px solid var(--topic);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .post-hero > :not(:global(.post-hero__mark)) {
+    position: relative;
+  }
+
+  :global(.post-hero__mark) {
+    position: absolute;
+    right: -1.5rem;
+    bottom: -2rem;
+    color: var(--topic);
+    opacity: 0.1;
+    pointer-events: none;
+  }
+
+  .post-series {
+    margin-top: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--topic);
+  }
+
+  .post-foot {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--width-prose);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .post-foot__topic {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .series {
+    max-width: var(--width-prose);
+    padding: var(--space-5) var(--space-6);
+    background: var(--topic-soft);
+    border-left: 4px solid var(--topic);
+    border-radius: var(--radius-lg);
+  }
+
+  .series__title {
+    font-family: var(--font-sans);
+    font-size: var(--text-md);
+    font-weight: var(--weight-semibold);
+  }
+
+  .series__lede {
+    margin-top: var(--space-1);
+    color: var(--color-text-muted);
+  }
+
+  .series__list {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    padding-left: 1.25rem;
+  }
+
+  .series__list [aria-current] {
+    font-weight: var(--weight-semibold);
+  }
+
   .post-meta {
+    align-items: center;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-1) var(--space-3);
@@ -213,7 +357,7 @@ const related = [
     font-weight: var(--weight-medium);
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-accent);
+    color: var(--color-text-muted);
   }
 
   .post-title {

@@ -3,6 +3,8 @@ title: 'Solo or small team: the two shapes of Springspot'
 description: Springspot looks different for a solo owner-operator than for a director of ecommerce with a couple of operators. Here's how.
 date: 2026-10-01
 pillar: shift
+topic: foundations
+tags: [solo-operator, small-team, operating-model]
 takeaways:
   - 'Springspot comes in two shapes: a single operator, and a director of ecommerce with a couple of operators.'
   - 'For a solo operator it means fewer freelancers and less waiting. The biggest risk is undocumented process.'

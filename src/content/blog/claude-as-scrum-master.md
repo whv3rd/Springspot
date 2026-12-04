@@ -3,6 +3,11 @@ title: 'Claude as your scrum master and project manager'
 description: How AI can help a small ecommerce team run Agile, SAFe, Scrum or Kanban without a dedicated project manager.
 date: 2026-11-24
 pillar: shift
+topic: processes
+tags: [agile, claude, small-team]
+series:
+  name: teams
+  part: 2
 draft: true
 ---
 

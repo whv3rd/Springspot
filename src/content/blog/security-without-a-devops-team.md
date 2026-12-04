@@ -3,6 +3,8 @@ title: 'Security without a DevOps team: four habits for a small stack'
 description: A connected, low-cost stack means more integrations and more keys. Here are the four habits that keep a solo operator safe without a security team.
 date: 2026-11-09
 pillar: playbook
+topic: security
+tags: [access-control, vendor-risk, mcp]
 takeaways:
   - 'Owning your stack means owning its security. Integrations and self-hosted tools like n8n add keys and servers that nobody else is watching.'
   - 'Patch everything you run, from analytics to servers to the storefront, and patch critical vulnerabilities first.'

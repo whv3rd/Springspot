@@ -1,0 +1,79 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import PostList from '@/components/PostList.astro';
+import TagList from '@/components/TagList.astro';
+import { getPublishedPosts, postsWithTag, tagCounts } from '@/lib/blog';
+import { blogSchema, pageUrl } from '@/lib/schema';
+import { TAG_LABELS, tagHref } from '@/lib/topics';
+
+// One page per tag that's on at least one live post.
+export const getStaticPaths = (async () => {
+  const posts = await getPublishedPosts();
+  return tagCounts(posts).map(({ tag }) => ({ params: { tag }, props: { tag, posts } }));
+}) satisfies GetStaticPaths;
+
+const { tag, posts } = Astro.props;
+const label = TAG_LABELS[tag];
+const tagged = postsWithTag(posts, tag);
+const all = tagCounts(posts).filter((t) => t.tag !== tag);
+const description = `Springspot AI posts and playbooks about ${label}: running ecommerce on AI-connected systems.`;
+
+const site = Astro.site!;
+const base = import.meta.env.BASE_URL;
+const path = tagHref(tag);
+const schema = [
+  blogSchema({
+    url: pageUrl(path, site, base),
+    name: `${label}: Springspot AI blog`,
+    description,
+    siteUrl: pageUrl('/', site, base),
+    posts: tagged.map((post) => ({
+      url: pageUrl(`/blog/${post.id}`, site, base),
+      title: post.data.title,
+      date: post.data.date,
+      updated: post.data.updated,
+    })),
+  }),
+];
+---
+
+<BaseLayout
+  title={`Posts tagged ${label}`}
+  description={description}
+  pageType="CollectionPage"
+  mainEntity={`${pageUrl(path, site, base)}#blog`}
+  schema={schema}
+  breadcrumbs={[
+    { name: 'Blog', path: '/blog' },
+    { name: label, path },
+  ]}
+>
+  <div class="container page">
+    <Breadcrumb items={[{ label: 'Blog', href: '/blog' }, { label: `#${label}` }]} />
+    <PageHeader
+      eyebrow="Tag"
+      title={`#${label}`}
+      lede={`${tagged.length} ${tagged.length === 1 ? 'post' : 'posts'} tagged ${label}.`}
+    />
+    <section aria-labelledby="tag-posts">
+      <h2 id="tag-posts" class="visually-hidden">
+        Posts
+      </h2>
+      <PostList posts={tagged} headingLevel={3} />
+    </section>
+    {all.length > 0 && (
+      <section aria-labelledby="all-tags">
+        <h2 id="all-tags" class="section-title">
+          All tags
+        </h2>
+        <TagList
+          tags={all.map((t) => t.tag)}
+          counts={Object.fromEntries(all.map((t) => [t.tag, t.count]))}
+        />
+      </section>
+    )}
+  </div>
+</BaseLayout>

@@ -3,6 +3,8 @@ title: Introducing the Springspot Score
 description: A 0–100 score across the five checkpoints that tells you where you stand and what to fix first.
 date: 2026-09-10
 pillar: shift
+topic: score
+tags: [assessment, operating-model]
 takeaways:
   - 'The Springspot Score rates each of the five checkpoints from 0 to 4, then multiplies the total by five for a score from 0 to 100.'
   - 'The levels are Grounded (0–25), Loading (26–50), Coiled (51–75), Launch-ready (76–95) and Springspot (96–100).'
