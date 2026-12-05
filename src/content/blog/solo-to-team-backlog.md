@@ -3,6 +3,11 @@ title: 'From solo operator to small team: your backlog is the bottleneck'
 description: At the mid-tier, development isn't the problem. Priorities are. Why a real project tool like Jira or Linear belongs in your Springspot setup.
 date: 2026-11-17
 pillar: shift
+topic: processes
+tags: [jira, agile, small-team]
+series:
+  name: teams
+  part: 1
 draft: true
 ---
 

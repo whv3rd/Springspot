@@ -3,6 +3,8 @@ title: "You don't have to be a designer, developer or writer. You have to talk."
 description: AI can cover the skills an ecommerce operator doesn't have, if you're willing to just speak to it.
 date: 2026-10-27
 pillar: shift
+topic: foundations
+tags: [claude, solo-operator]
 draft: true
 ---
 

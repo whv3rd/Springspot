@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { getEntry } from 'astro:content';
 import { getPublishedPosts } from '@/lib/blog';
 import { PILLAR_LABELS } from '@/lib/path';
+import { TAG_LABELS, TOPIC_INFO } from '@/lib/topics';
 import { pageUrl } from '@/lib/schema';
 import { SITE_AUTHOR, SITE_NAME } from '@/lib/site';
 
@@ -26,7 +27,10 @@ export const GET: APIRoute = async ({ site }) => {
       <guid isPermaLink="true">${url}</guid>
       <description>${xml(post.data.description)}</description>
       <pubDate>${post.data.date.toUTCString()}</pubDate>
-      <category>${xml(PILLAR_LABELS[post.data.pillar])}</category>
+      <category>${xml(TOPIC_INFO[post.data.topic].label)}</category>
+      <category>${xml(PILLAR_LABELS[post.data.pillar])}</category>${post.data.tags
+        .map((tag) => `\n      <category>${xml(TAG_LABELS[tag])}</category>`)
+        .join('')}
       <dc:creator>${xml(author?.data.name ?? SITE_NAME)}</dc:creator>
     </item>`;
     })

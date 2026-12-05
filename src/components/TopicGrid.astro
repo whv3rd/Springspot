@@ -1,0 +1,107 @@
+---
+import TopicGlyph from '@/components/TopicGlyph.astro';
+import { TOPIC_INFO, topicHref, topicStyle, type Topic } from '@/lib/topics';
+
+interface Props {
+  topics: { topic: Topic; count: number }[];
+  headingLevel?: 2 | 3;
+  /** The topic being viewed, marked as current. */
+  current?: Topic;
+}
+
+const { topics, headingLevel = 3, current } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+---
+
+<ul class="topic-grid">
+  {topics.map(({ topic, count }) => {
+    const info = TOPIC_INFO[topic];
+    return (
+      <li class="topic-tile" style={topicStyle(topic)}>
+        <TopicGlyph topic={topic} size={28} class="topic-tile__glyph" />
+        <p class="topic-tile__kicker">{info.kicker}</p>
+        <Heading class="topic-tile__title">
+          <a href={topicHref(topic)} aria-current={topic === current ? 'page' : undefined}>
+            {info.short}
+          </a>
+        </Heading>
+        <p class="topic-tile__count">
+          {count} {count === 1 ? 'post' : 'posts'}
+        </p>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr));
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 48rem) {
+    .topic-grid {
+      grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+    }
+  }
+
+  .topic-tile {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+    padding: var(--space-4);
+    background: var(--topic-soft);
+    border: 1px solid color-mix(in srgb, var(--topic) 25%, var(--color-border));
+    border-top: 4px solid var(--topic);
+    border-radius: var(--radius-lg);
+  }
+
+  .topic-tile:hover,
+  .topic-tile:has([aria-current]) {
+    border-color: var(--topic);
+  }
+
+  :global(.topic-tile__glyph) {
+    color: var(--topic);
+    margin-bottom: var(--space-2);
+  }
+
+  .topic-tile__kicker {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--topic);
+  }
+
+  .topic-tile__title {
+    font-family: var(--font-sans);
+    font-size: var(--text-md);
+    font-weight: var(--weight-semibold);
+  }
+
+  .topic-tile__title a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .topic-tile__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .topic-tile__title a:focus-visible::after {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .topic-tile__count {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+</style>

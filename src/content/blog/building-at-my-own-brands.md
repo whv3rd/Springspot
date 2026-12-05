@@ -3,6 +3,8 @@ title: Why I'm building to Springspot at my own brands first
 description: Before teaching anyone else the route, I'm walking it myself, in public.
 date: 2026-10-08
 pillar: diary
+topic: operator
+tags: [build-in-public, operating-model]
 takeaways:
   - 'Will is building to Springspot at his own brands first and documenting it as a public build log.'
   - "Three reasons: it keeps the advice honest, it shows the messy middle, and it's a real test of the claim."

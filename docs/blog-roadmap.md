@@ -16,6 +16,18 @@ Set up the foundation right, give AI the rules, then just talk. It applies to ev
 - **Every post has one next step.** Usually "Take the Score" or the matching track overview.
 - **Sourced.** Claims about tools, vendors or other companies link to a primary source.
 
+## Structure and tagging
+
+Every post has three kinds of label, all from `src/lib/topics.ts`:
+
+- **Topic** (`topic:`, required, one): the post's group, its "club". There is one topic per checkpoint (`design-system`, `ai-design`, `platform-mcp`, `marketing-mcp`, `processes`), one per part of getting there (`score`, `stack`, `working-together`), and `foundations`, `build-qa`, `security`, `operator` and `labs`. The topic sets the post's colour, glyph, badge, social card and breadcrumb, and it gets a page at `/blog/topics/<topic>`.
+- **Tags** (`tags:`, one to six): from the fixed vocabulary in `TAG_LABELS` (tools like `shopify` or `klaviyo`, practices like `segmentation`, business themes like `costs`). Each tag gets a page at `/blog/tags/<tag>`. Add a tag to the vocabulary before using it; the tests reject unknown tags.
+- **Series** (`series: { name, part }`, optional): numbered parts of a multi-post series, shown as "Part n" with a series box linking the parts.
+
+The **pillar** (diary, teardown, playbook, shift) stays: it says what _kind_ of post it is, while the topic says what it's _about_.
+
+**Scheduling:** a post dated in the future stays hidden (no page, feed or sitemap entry) until the first build on or after its date. The deploy rebuilds every morning, so a merged post goes live on its date with nothing else to do. To review scheduled posts locally before then, build with `SHOW_SCHEDULED=1 npm run build`.
+
 ## Pillars
 
 | Pillar           | Purpose                                                 | Typical shape                                     | Links to         |
@@ -119,4 +131,5 @@ Will reviews the digest, picks ideas, and adds the practitioner angle. The agent
 - [ ] Sources linked for external claims
 - [ ] Respects the paywall rule
 - [ ] One next step at the end
-- [ ] `pillar`, `description` and `date` frontmatter set, and `draft: false` only when approved
+- [ ] `pillar`, `topic`, `tags`, `description` and `date` frontmatter set, and `draft: false` only when approved
+- [ ] Social card rendered (`scripts/social-cards.mjs`)

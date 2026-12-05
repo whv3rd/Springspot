@@ -3,6 +3,8 @@ title: 'Springspot is a threshold, not a product'
 description: Why Springspot is a point a business reaches rather than a tool it buys, and what that means for how you get there.
 date: 2026-08-18
 pillar: shift
+topic: foundations
+tags: [operating-model, mcp]
 takeaways:
   - 'Springspot is a state a business is either in or not in, not another tool to buy.'
   - 'A business reaches it when design, platform and marketing are connected to AI through MCPs and core processes run through those connections.'

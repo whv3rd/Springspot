@@ -3,6 +3,8 @@ title: 'The Springspot Stack: run a store on about $100 a month'
 description: You don't need a six-figure commerce platform to run a real store. Here is what the Springspot Stack covers, roughly what it costs, and why starting small is the point.
 date: 2026-11-09
 pillar: shift
+topic: stack
+tags: [costs, shopify, klaviyo, figma, claude]
 gate: stack-breakdown
 takeaways:
   - 'Most US businesses are one person. They need AI help they can afford and run themselves, not an enterprise platform.'

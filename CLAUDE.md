@@ -20,6 +20,7 @@ Detail lives in `docs/`:
 
 - **Paywall rule:** explains _what_ or _why_ → free. Step-by-step _how to build_ → paid. Mark with `access: free | paid` frontmatter.
 - **Path content:** 5 tracks × the same 6 parts (overview, requirements, build-guide, templates, workflows, checklist). Overview, requirements, checklist are free; the rest paid.
+- **Blog structure:** every post has one `topic` (its group: colour, glyph, badge, topic page), one to six `tags` from a fixed vocabulary, and optionally a `series`. All three live in `src/lib/topics.ts`; see `docs/blog-roadmap.md`. Future-dated posts are scheduled and go live on their date.
 - **Score:** 5 checkpoints × 0–4, total × 5 → 0–100. Levels: Grounded, Loading, Coiled, Launch-ready, Springspot (see blueprint).
 - **Branded terms:** Springspot Score, Stack, Startup, Path, Standard, Advisory and Springspot-ready are brands: bold and colour-coded in body copy (automatic in Markdown; `<BrandText>` in Astro copy). See `docs/concept.md`.
 - **Public copy never lists Springspot Stack products or prices** — only roughly what it costs and the jobs it covers.

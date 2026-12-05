@@ -3,6 +3,8 @@ title: The Springspot manifesto
 description: One operator, or a small team, can now run what used to take dev teams, merchandisers and creatives. Here's what has to be true first.
 date: 2026-08-04
 pillar: shift
+topic: foundations
+tags: [operating-model, mcp, solo-operator, small-team]
 takeaways:
   - "Springspot is the point where a business's design, platform and marketing systems are connected to AI, so one operator or a small team can run what used to need a roster of vendors."
   - 'Through MCPs, Claude can work inside Shopify, Klaviyo and Figma while the operator stays in charge.'

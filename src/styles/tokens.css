@@ -73,6 +73,20 @@
   --color-brand-score: var(--palette-brick-700);
   --color-brand-stack: var(--palette-spring-700);
   --color-brand-path: var(--palette-amber-700);
+  /* Blog topics (src/lib/topics.ts): one colour per topic, AA on paper in both modes. */
+  --topic-foundations: #3d4650;
+  --topic-design-system: #22609f;
+  --topic-ai-design: #6a3eae;
+  --topic-platform-mcp: #1b7443;
+  --topic-marketing-mcp: #a92c5e;
+  --topic-processes: #0c6880;
+  --topic-score: var(--palette-brick-700);
+  --topic-stack: var(--palette-spring-700);
+  --topic-working-together: var(--palette-amber-700);
+  --topic-build-qa: #566610;
+  --topic-security: #343f86;
+  --topic-operator: #7a4a2a;
+  --topic-labs: #8b2a8b;
   --color-accent-hover: var(--palette-brick-600);
   --color-accent-contrast: var(--palette-paper-50);
   --color-accent-subtle: var(--palette-brick-50);
@@ -171,6 +185,20 @@
     --color-accent-contrast: var(--palette-brick-950);
     --color-accent-subtle: var(--palette-brick-950);
     --color-focus: var(--palette-brick-300);
+    /* Blog topics */
+    --topic-foundations: #b4bec9;
+    --topic-design-system: #8dbbe8;
+    --topic-ai-design: #c6abf2;
+    --topic-platform-mcp: #7fd3a0;
+    --topic-marketing-mcp: #f29bbd;
+    --topic-processes: #7ccbe0;
+    --topic-score: var(--palette-brick-300);
+    --topic-stack: var(--palette-spring-300);
+    --topic-working-together: var(--palette-amber-300);
+    --topic-build-qa: #c3d36b;
+    --topic-security: #aab4f0;
+    --topic-operator: #e0b48c;
+    --topic-labs: #e8a2e8;
 
     --color-note-bg: var(--palette-paper-900);
     --color-note-border: var(--palette-paper-500);
@@ -199,6 +227,20 @@
   --color-accent-contrast: var(--palette-brick-950);
   --color-accent-subtle: var(--palette-brick-950);
   --color-focus: var(--palette-brick-300);
+  /* Blog topics */
+  --topic-foundations: #b4bec9;
+  --topic-design-system: #8dbbe8;
+  --topic-ai-design: #c6abf2;
+  --topic-platform-mcp: #7fd3a0;
+  --topic-marketing-mcp: #f29bbd;
+  --topic-processes: #7ccbe0;
+  --topic-score: var(--palette-brick-300);
+  --topic-stack: var(--palette-spring-300);
+  --topic-working-together: var(--palette-amber-300);
+  --topic-build-qa: #c3d36b;
+  --topic-security: #aab4f0;
+  --topic-operator: #e0b48c;
+  --topic-labs: #e8a2e8;
 
   --color-note-bg: var(--palette-paper-900);
   --color-note-border: var(--palette-paper-500);

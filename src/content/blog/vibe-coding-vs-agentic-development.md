@@ -3,6 +3,8 @@ title: 'Vibe coding vs. agentic development'
 description: What we do isn't vibe coding. The difference is attention, permission and a full history of every change.
 date: 2026-11-10
 pillar: shift
+topic: build-qa
+tags: [ai-development, claude-code, github]
 draft: true
 ---
 

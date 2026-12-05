@@ -1,66 +1,98 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import TopicBadge from '@/components/TopicBadge.astro';
+import TopicGlyph from '@/components/TopicGlyph.astro';
 import { PILLAR_LABELS } from '@/lib/path';
 import { formatDate } from '@/lib/blog';
+import { SERIES_INFO, topicStyle } from '@/lib/topics';
 
 interface Props {
   posts: CollectionEntry<'blog'>[];
   headingLevel?: 2 | 3;
+  /** Hide the topic badge, e.g. on a topic page where every post shares it. */
+  hideTopic?: boolean;
 }
 
-const { posts, headingLevel = 2 } = Astro.props;
+const { posts, headingLevel = 2, hideTopic = false } = Astro.props;
 const Heading = `h${headingLevel}` as 'h2' | 'h3';
 ---
 
 <ul class="posts">
   {posts.map((post) => (
-    <li class="post">
+    <li class="post" style={topicStyle(post.data.topic)}>
+      <TopicGlyph topic={post.data.topic} size={64} class="post__mark" />
       <p class="post__meta">
-        <span>{PILLAR_LABELS[post.data.pillar]}</span>
+        {!hideTopic && <TopicBadge topic={post.data.topic} />}
+        <span class="post__pillar">{PILLAR_LABELS[post.data.pillar]}</span>
         <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
       </p>
       <Heading class="post__title">
         <a href={`/blog/${post.id}`}>{post.data.title}</a>
       </Heading>
       <p class="post__description">{post.data.description}</p>
+      {post.data.series && (
+        <p class="post__series">
+          {SERIES_INFO[post.data.series.name].label} · Part {post.data.series.part}
+        </p>
+      )}
     </li>
   ))}
 </ul>
 
 <style>
   .posts {
+    display: grid;
+    gap: var(--space-4);
     padding: 0;
     list-style: none;
   }
 
   .post {
-    padding-block: var(--space-5);
-    border-bottom: 1px solid var(--color-border);
+    position: relative;
+    padding: var(--space-5) var(--space-5) var(--space-5) var(--space-6);
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--topic);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
   }
 
-  .post:first-child {
-    padding-top: 0;
+  .post:hover {
+    border-color: color-mix(in srgb, var(--topic) 40%, var(--color-border));
+    border-left-color: var(--topic);
+    background: var(--topic-soft);
+  }
+
+  /* The topic's glyph, faint, in the corner: the "club" mark. */
+  :global(.post__mark) {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    color: var(--topic);
+    opacity: 0.12;
+    pointer-events: none;
   }
 
   .post__meta {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-1) var(--space-3);
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    padding-right: 4rem;
     font-size: var(--text-sm);
     color: var(--color-text-muted);
   }
 
-  .post__meta span {
+  .post__pillar {
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    font-weight: var(--weight-medium);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--color-accent);
   }
 
   .post__title {
-    margin-top: var(--space-2);
+    max-width: 40ch;
+    margin-top: var(--space-3);
     font-size: var(--text-lg);
   }
 
@@ -69,14 +101,39 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
     text-decoration: none;
   }
 
+  /* The whole card is clickable through the title link. */
+  .post__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
   .post__title a:hover {
-    color: var(--color-accent);
-    text-decoration: underline;
+    color: var(--topic);
+  }
+
+  .post__title a:focus-visible::after {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+  }
+
+  /* Keep the badge clickable above the card link. */
+  .post__meta :global(.topic-badge) {
+    position: relative;
+    z-index: 1;
   }
 
   .post__description {
     max-width: 60ch;
     margin-top: var(--space-2);
     color: var(--color-text-muted);
+  }
+
+  .post__series {
+    margin-top: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--topic);
   }
 </style>

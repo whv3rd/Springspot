@@ -3,6 +3,11 @@ title: 'Agentic scrum teams for ecommerce'
 description: Which teams an ecommerce owner should build, how to structure them with AI agents, and how to decide what fits your business.
 date: 2026-12-01
 pillar: shift
+topic: processes
+tags: [agile, ai-agents, small-team]
+series:
+  name: teams
+  part: 3
 draft: true
 ---
 

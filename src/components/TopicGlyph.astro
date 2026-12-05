@@ -1,0 +1,29 @@
+---
+import { TOPIC_INFO, type Topic } from '@/lib/topics';
+
+interface Props {
+  topic: Topic;
+  size?: number;
+  class?: string;
+  /** Line weight in glyph units; thinner for large, decorative marks. */
+  stroke?: number;
+}
+
+const { topic, size = 20, class: className, stroke = size > 40 ? 1 : 1.75 } = Astro.props;
+---
+
+<svg
+  class:list={['topic-glyph', className]}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={stroke}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d={TOPIC_INFO[topic].glyph}></path>
+</svg>
