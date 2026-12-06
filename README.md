@@ -60,7 +60,7 @@ Paywall rule: anything that explains _what_ or _why_ is free; anything you could
 
 The site is fully static, so no adapter is needed. One-time setup in the Cloudflare dashboard:
 
-1. **Workers & Pages → Create → Pages → Connect to Git**, and pick `whv3rd/springboard`.
+1. **Workers & Pages → Create → Pages → Connect to Git**, and pick `whv3rd/Springspot`.
 2. Build settings:
    - Framework preset: **Astro**
    - Build command: `npm run build`

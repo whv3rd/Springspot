@@ -3,6 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 import { ACCESS, PARTS, PILLARS, TRACKS } from './lib/path';
+import { SERIES, TAGS, TOPICS } from './lib/topics';
 
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
@@ -12,6 +13,12 @@ const blog = defineCollection({
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     pillar: z.enum(PILLARS),
+    // The post's group: decides its colour, glyph and badge. See src/lib/topics.ts.
+    topic: z.enum(TOPICS),
+    // A few tags from the fixed vocabulary in src/lib/topics.ts.
+    tags: z.array(z.enum(TAGS)).max(6).default([]),
+    // Optional: a numbered part of a multi-post series.
+    series: z.object({ name: z.enum(SERIES), part: z.number().int().min(1) }).optional(),
     draft: z.boolean().default(false),
     /** An email-gated block shown after the post, e.g. the Springspot Stack breakdown. */
     gate: z.enum(['stack-breakdown']).optional(),

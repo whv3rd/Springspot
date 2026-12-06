@@ -1,0 +1,59 @@
+---
+import TopicGlyph from '@/components/TopicGlyph.astro';
+import { TOPIC_INFO, topicHref, topicStyle, type Topic } from '@/lib/topics';
+
+interface Props {
+  topic: Topic;
+  /** Link to the topic page. Off inside a link, e.g. a post card. */
+  link?: boolean;
+  /** Use the full label ("Checkpoint 3: Platform MCP") instead of the short one. */
+  full?: boolean;
+}
+
+const { topic, link = true, full = false } = Astro.props;
+const info = TOPIC_INFO[topic];
+const Tag = link ? 'a' : 'span';
+const label = full ? info.label : info.short;
+---
+
+<Tag
+  class="topic-badge"
+  href={link ? topicHref(topic) : undefined}
+  style={topicStyle(topic)}
+  data-track-auto={link ? 'off' : undefined}
+>
+  <TopicGlyph topic={topic} size={16} />
+  {info.checkpoint && !full ? <span class="topic-badge__num">{`0${info.checkpoint}`}</span> : null}
+  <span>{label}</span>
+</Tag>
+
+<style>
+  .topic-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.25em 0.6em 0.25em 0.45em;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: var(--topic);
+    background: var(--topic-soft);
+    border: 1px solid color-mix(in srgb, var(--topic) 35%, transparent);
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  a.topic-badge:hover {
+    border-color: var(--topic);
+    text-decoration: none;
+  }
+
+  .topic-badge__num {
+    padding-right: 0.4em;
+    border-right: 1px solid color-mix(in srgb, var(--topic) 35%, transparent);
+  }
+</style>

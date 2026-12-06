@@ -3,6 +3,8 @@ title: The five checkpoints of Springspot
 description: Design system, AI and design, platform MCP, marketing MCP, and processes. The five foundations every Springspot business has in place.
 date: 2026-09-01
 pillar: shift
+topic: foundations
+tags: [design-system, mcp, shopify, klaviyo, process-mapping]
 takeaways:
   - 'Springspot has five checkpoints: design system, AI and design, platform MCP, marketing MCP, and processes.'
   - 'The design system usually comes first, because connecting AI to design depends on it.'
