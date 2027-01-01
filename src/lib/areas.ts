@@ -103,7 +103,7 @@ export const AREAS: Record<Area['slug'], Area> = {
       'What can’t you help with?',
     ],
     experience:
-      'Will has run digital platforms for 18 years and has led a business through a security incident with a specialist response firm.',
+      'Will has run digital platforms for 18 years and has assisted in multiple security incidents.',
     note: {
       title: 'Something wrong right now?',
       text: 'Call your platform, your bank or payment provider, and your insurer. Ask the insurer which incident response firm to use. Springspot isn’t an emergency service, and Will isn’t a certified auditor or a forensics specialist.',

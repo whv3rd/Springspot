@@ -83,5 +83,5 @@ Two pages on what else AI changes for a store, drawn by `src/components/AreaPage
 
 - **They aren't services.** No packages, prices or forms.
 - **Security:** never imply certification, 24/7 monitoring, forensics or compliance sign-off.
-- **SEO:** every claim about how search works links to its source. Never promise a ranking. Recheck the sources every few months and update `checked`.
+- **SEO:** every claim about how search works links to its source. Never promise a ranking. The sources are rechecked weekly; update `checked` when the month changes.
 - **The family:** the footer links the Springspot sites to each other (`FAMILY_NAV` in `src/lib/nav.ts`). Links to Labs and willvinton.com are absolute, because the deploy prefixes every root-relative link with `/springspot`.
