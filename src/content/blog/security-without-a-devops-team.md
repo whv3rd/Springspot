@@ -25,8 +25,6 @@ faq:
     answer: 'Yes. AI agents and scheduled jobs can watch for new patches and advisories, remind you when keys are due for rotation, and scan logs for anything unusual. That is the subject of a future post.'
 ---
 
-<!-- WILL: Want to name one of the incidents you've been through (no company names needed) to open this? One or two sentences on what happened and which habit would have stopped it would make the post much stronger. -->
-
 The [Springspot Stack](/blog/the-springspot-stack) frees you from depending on large enterprises. The trade is that you're integrating a lot of things yourself. Every connection between your store, your email platform, your reviews app and Claude runs on a key. And once you start running your own automation, n8n on a droplet, a small app behind a CDN, you're also running servers.
 
 At a big company, a DevOps or security team handles this. As a solo operator or a small business, you are that team. The good news is that most of the protection comes from four habits, and you can keep all four yourself.
@@ -80,7 +78,7 @@ Anything that isn't on the list gets blocked before it can try a password or a k
 
 ## You still can't watch it all yourself
 
-These four habits, and a few more, are how you protect yourself. I've been through enough incidents to know they work. But they all depend on someone noticing: a new patch, a key that's due, a strange login at 3am.
+These four habits, and a few more, are how you protect yourself. But they all depend on someone noticing: a new patch, a key that's due, a strange login at 3am.
 
 A solo operator doesn't have a team to monitor all of that. This is where AI earns its keep: listeners, scheduled jobs and agents that are always watching for new patches and threats, reminding you when keys are due, and reading your logs for anything unusual. That's the next post.
 

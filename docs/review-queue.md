@@ -25,7 +25,6 @@ The site's forms subscribe to the **Email List** (`Y3mKEK`, single opt-in). The 
 
 ## Security without a DevOps team
 
-- [ ] Open with a real incident you've been through (no company names): what happened and which habit would have stopped it. 📱
 - [ ] Confirm 90 days as the recommended key-rotation cadence, or give yours. 📱
 - [ ] Anything to add to the four habits (e.g. two-factor on every admin account, backups)? Kept to your four for now. 📱
 

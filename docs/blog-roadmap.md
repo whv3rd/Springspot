@@ -79,6 +79,23 @@ Blocked on open decisions: which brand is the public build log, and what can be 
 
 The research agent's backlog (`ideas` in its digests) should replace or sharpen these titles over time.
 
+## Scheduled, January 2027
+
+| Date   | Post                                                |
+| ------ | --------------------------------------------------- |
+| Jan 4  | AI watchers for a small stack                       |
+| Jan 6  | Springspot Labs                                     |
+| Jan 8  | The future of ecommerce: builders and directors     |
+| Jan 11 | Vibe coding vs. agentic development                 |
+| Jan 13 | Your backlog is the bottleneck, not your developers |
+| Jan 18 | Half the bugs our AI found weren't bugs             |
+| Jan 20 | Twelve failed checks, one real release bug          |
+| Jan 25 | Agentic commerce: get your store ready first        |
+
+A post can link only to posts with an earlier date. The deploy's link check fails on a link to a post that isn't live yet.
+
+**This repo is public.** Drafts, notes and hidden comments can be read here before a post goes live. Keep anything that needs someone's approval out of it, including in comments.
+
 ## Queued drafts (Will's ideas)
 
 Draft files in `src/content/blog/` with Will's notes and open questions. Each gets written once Will answers by voice.
@@ -87,8 +104,6 @@ Draft files in `src/content/blog/` with Will's notes and open questions. Each ge
 | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | You don't have to be a designer, developer or writer     | Just talk: AI covers the skills you don't have                                                                                                               |
 | The Springspot concept applies to development, too       | Platform MCPs plus a connected repo for non-developers                                                                                                       |
-| Vibe coding vs. agentic development                      | Attention, explicit permission, full history                                                                                                                 |
-| Teams 1: your backlog is the bottleneck                  | Jira or Linear in the stack, business requests, audit trail                                                                                                  |
 | Teams 2: Claude as your scrum master and project manager | Running Agile, SAFe, Scrum or Kanban with AI                                                                                                                 |
 | Teams 3: agentic scrum teams for ecommerce               | Which teams to build, how to structure them, how to decide                                                                                                   |
 | AI watchers for a small stack's security                 | Follow-up to "Security without a DevOps team": listeners, scheduled jobs and agents that watch for patches and advisories, track key rotation, and scan logs |

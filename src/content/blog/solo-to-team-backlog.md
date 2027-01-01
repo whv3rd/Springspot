@@ -1,32 +1,75 @@
 ---
-title: 'From solo operator to small team: your backlog is the bottleneck'
-description: At the mid-tier, development isn't the problem. Priorities are. Why a real project tool like Jira or Linear belongs in your Springspot setup.
-date: 2026-11-17
+title: 'Your backlog is the bottleneck, not your developers'
+description: "Once a store has a small team, development usually isn't the problem. Priorities are. How to find the work that matters in a messy ticket list."
+date: 2027-01-13
 pillar: shift
 topic: processes
-tags: [jira, agile, small-team]
+tags: [jira, agile, small-team, claude]
 series:
   name: teams
   part: 1
-draft: true
+takeaways:
+  - 'A small team usually has enough developers. What it lacks is one agreed list of what comes next.'
+  - 'Most of a messy backlog is duplicates, finished work and ideas written up as tasks.'
+  - 'AI can read every ticket and group them. A person still decides what matters.'
+  - 'Keep ideas, decisions and work in separate places.'
+faq:
+  - question: 'Why does a small ecommerce team need a backlog?'
+    answer: 'So requests from different people end up in one ordered list, instead of whoever asked last going first.'
+  - question: 'Can AI clean up a Jira backlog?'
+    answer: 'It can read every ticket, group related ones and find likely duplicates or finished work. A person should confirm before anything is closed.'
+  - question: 'Jira or Linear?'
+    answer: 'Either can work. What matters is that requests, priorities and code changes connect in one place the whole team uses.'
 ---
 
-<!-- DRAFT: Will's notes, captured 2026-10-21. Part 1 of a series on Springspot for teams. Waiting on Will's voice notes before writing. Not published (draft: true). -->
+When you run a store alone, the backlog is in your head. That works, because the person who knows what's next is the person doing it.
 
-Will's notes so far:
+Then you get a team. Now there are developers, maybe in-house, maybe outside, and many of them are already good with AI. Building isn't what slows you down anymore. Deciding is.
 
-- Taking this from a solo operator who wants to do it all on Shopify, to a mid-tier business with a small team.
-- At that tier the issue usually isn't development. They have developers, internal or outsourced, who are already good at agentic development. They're stuck in other areas.
-- That's where a project management, task tracking or software development lifecycle tool like Jira or Linear needs to be integrated into all of this:
-  - to keep track of what you're doing, and show it with tools that are more than vibe-coded Claude reports;
-  - for audit-level tracking, like time spent, if you have it in something like Jira;
-  - so multiple developers can work on multiple things, connected to your repo and source control;
-  - so you can take feedback and requests from others.
-- At this tier there's usually a business team with strong opinions, and those may conflict with your priorities. So everything needs to go into a backlog.
+## Why it gets stuck
 
-Questions for Will:
+At this size there's usually a business team with strong opinions. Marketing wants one thing, sales wants another, and customer service has a list of its own. Each request makes sense by itself. Together they conflict with each other, and with what you already planned.
 
-1. What happens at a mid-sized brand when there's no shared backlog? A real example, anonymized if needed.
-2. Jira or Linear: which would you pick for a small ecommerce team, and why?
-3. What's the minimum setup that's worth it: just a backlog, or sprints too?
-4. How do you handle the business team's requests without becoming the bottleneck yourself?
+Without one shared list, the work goes to whoever asked last or loudest.
+
+That's why a tool like Jira or Linear belongs in the setup. It gives you one place to:
+
+- collect requests from everyone
+- put them in order
+- let several developers work on different things at once
+- connect the work to the code that changed
+- show what was done, and when, without building a new report each time
+
+But a tool full of tickets isn't the same as a plan.
+
+## 400 tickets, about 15 that mattered
+
+On one program I worked on, around 400 tickets mentioned the topic, spread across two boards. Nobody could say how much work was really left.
+
+I had Claude read all of them. About 15 were still open. It grouped those into four themes, and it found originals that were still open after a copy of the same work had already shipped.
+
+That changes the conversation. Nobody can set priorities across 400 tickets. Anyone can have a useful argument about four themes.
+
+Months later, the team did a second cleanup. About 60 roadmap tickets were archived in one go. Ideas with no date moved out of the ticket system, related ideas were merged, and open decisions got their own log.
+
+## Three lists, not one
+
+Most messy backlogs mix three different things:
+
+| What it is    | The question it answers    | Where it goes                          |
+| ------------- | -------------------------- | -------------------------------------- |
+| **Ideas**     | Should we do this someday? | An ideas list, reviewed now and then   |
+| **Decisions** | What do we have to settle? | A short log with an owner for each one |
+| **Work**      | What are we doing next?    | The backlog, in order                  |
+
+An idea written up as a ticket looks like a promise. Someone will ask when it's shipping.
+
+## How to clean yours up
+
+1. **Pick one topic**, not the whole backlog. Choose the one people argue about most.
+2. **Have AI read every ticket about it**, open and closed. Ask for the open ones grouped by theme, likely duplicates, and anything that looks finished.
+3. **Check its list before you close anything.** It can tell you two tickets look alike. Your team knows if they really are.
+4. **Move the ideas and decisions out.**
+5. **Put what's left in order, and share it.** If someone wants to move their request up, they can say what should move down.
+
+That last step is the job. AI can do the reading. Choosing what doesn't get done is still yours.

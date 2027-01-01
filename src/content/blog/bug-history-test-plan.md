@@ -2,6 +2,7 @@
 title: 'Your bug history is a test plan you already paid for'
 description: 'I turned years of bug tickets into a regression suite, with Claude doing the reading and no QA team. The five-phase method and what surprised me.'
 date: 2026-12-04
+updated: 2027-01-01
 pillar: diary
 topic: build-qa
 tags: [regression-testing, playwright, jira, claude]
@@ -21,8 +22,6 @@ faq:
   - question: 'What counts as a release on Shopify?'
     answer: 'More than a code deploy. Publishing a theme, installing or updating an app, and editing discounts, shipping rules or automations can all break a revenue path. Each one is a reason to run the smoke tests.'
 ---
-
-<!-- WILL: The counts below are rounded and the defect count is left out, because your LinkedIn ties you to the company. If you get sign-off, swap in the exact numbers (2,362 tickets, 1,846 mapped, 122 tests, 495 scenarios, four defects found on the first runs). -->
 
 Most ecommerce teams have a bug that will not die. You fix it, it ships, and two launches later a customer finds it again. Ours was a bundle discount that showed correctly on the product page and then disappeared somewhere between the cart and checkout. It had been fixed many times.
 
@@ -61,6 +60,8 @@ Five phases. The output of each one is the input to the next.
 
 **Wait for states, not timers.** Every reliable wait was a specific signal: a request finishing, a list holding steady, a URL changing. Never "sleep five seconds."
 
+**Most red results weren't the release's fault.** After a later, larger release, 12 checks failed. One was caused by the release. Most of the others traced back to four older bugs, and one test was simply out of date. Without sorting them, it would have looked like a reason to roll back.
+
 ## Why this matters more for a small team
 
 A large company can staff QA. A lean team can't, and a lean team is exactly who gets hurt when checkout quietly breaks on a Friday.
@@ -77,6 +78,4 @@ You don't need Jira for it. Your bug history is wherever your customers and your
 
 You already paid for this test plan, one bug at a time. It's sitting in your ticket history.
 
-<!-- WILL: Is "Regression Guard" still the working name for the paid playbook and the Regression Audit offer? If so, we can name it here and link it once it exists. -->
-
-The full playbook, with the prompts, the catalog template and a starter test project, is coming to the Path. Until then, the [Score](/score) is the fastest way to see which of your systems need guarding first.
+The [Score](/score) is the fastest way to see which of your systems need guarding first.
