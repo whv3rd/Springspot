@@ -34,7 +34,9 @@ Five kinds of things, and most projects end up touching more than one:
 - **Games:** small games you can play in a browser, built from those worlds.
 - **Apps:** the ones that catch on get turned into real apps, later.
 
-The first project is my son's first world, with its own characters, places and story. It's in the sketchbook stage now, and the next step is turning it into a game you can play.
+The first project is my son's first world: the Ball family, a household of round, brightly coloured characters he drew, plus the family dog.
+
+The first version of their game is live. [Play Hill Roll](https://www.willvinton.com/springspot/labs/ball-family/): pick a Ball family member, roll down the hill jumping rocks and logs, and answer a question at each checkpoint flag to start the next hill. It's iteration one, with placeholder scenery and simple sounds, and it runs in any browser, phone included. His own drawings, his own sound effects and a second game come next.
 
 <!-- WILL: Anything you're happy to share about the first world, without names, ages or anything identifying? A sentence on what the world is like, or what surprised you building it together, would bring this to life. -->
 
