@@ -19,6 +19,7 @@ An education-first hub (blog + docs + paid library) that does three jobs, in ord
 - **Springspot** — What it is, The five checkpoints, Who it's for, Solo or small team
 - **The Score** — Free self-assessment, Total score and level, link to the Path checklists
 - **The Path** — Start here, Track 1–5 (one per checkpoint)
+- **Areas** — Springspot Security, Springspot SEO: what AI changes, what to be wary of
 - **About** — Background and proof, Case studies, Public build log, link to Will's advisory work
 
 ## The Springspot Score

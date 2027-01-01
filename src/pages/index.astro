@@ -5,10 +5,12 @@ import { STACK_JOBS } from '@/lib/stack';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import AccessBadge from '@/components/AccessBadge.astro';
 import Button from '@/components/Button.astro';
+import Card from '@/components/Card.astro';
 import CheckpointList from '@/components/CheckpointList.astro';
 import HeroSpring from '@/components/HeroSpring.astro';
 import Newsletter from '@/components/Newsletter.astro';
 import PostList from '@/components/PostList.astro';
+import { AREA_LIST } from '@/lib/areas';
 import { getPublishedPosts } from '@/lib/blog';
 import { PART_ACCESS, PART_LABELS, PARTS } from '@/lib/path';
 
@@ -148,6 +150,20 @@ const latest = (await getPublishedPosts()).slice(0, 3);
           All tracks
         </Button>
       </div>
+    </section>
+
+    <section aria-labelledby="areas-title">
+      <h2 id="areas-title" class="section-title">
+        What else AI is changing
+      </h2>
+      <p class="section-lede">Two more areas worth getting right, where bad advice is expensive.</p>
+      <ul class="card-grid">
+        {AREA_LIST.map((area) => (
+          <li>
+            <Card title={area.name} description={area.summary} href={`/${area.slug}`} />
+          </li>
+        ))}
+      </ul>
     </section>
 
     {latest.length > 0 && (

@@ -71,4 +71,4 @@ Anywhere you can schedule an AI task: a scheduled task in Claude, a scheduled jo
 
 Start with one, the patches watcher, and add the rest as you trust them.
 
-If you'd rather have someone review the whole stack once and set this up with you, that's what [Springspot Security](/blog/springspot-security) is for.
+For what to check before you set any of this up, start with [what to lock down first](/blog/springspot-security).

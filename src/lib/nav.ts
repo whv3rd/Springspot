@@ -18,6 +18,7 @@ export const PRIMARY_NAV: NavItem[] = [
  */
 export const FAMILY_NAV: NavItem[] = [
   { label: 'Springspot Security', href: '/security' },
+  { label: 'Springspot SEO', href: '/seo' },
   { label: 'Springspot Labs', href: 'https://www.willvinton.com/labs/' },
   { label: 'willvinton.com', href: 'https://www.willvinton.com/' },
 ];

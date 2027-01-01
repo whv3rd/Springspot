@@ -17,6 +17,7 @@ export const TOPICS = [
   'working-together',
   'build-qa',
   'security',
+  'seo',
   'operator',
   'labs',
 ] as const;
@@ -149,6 +150,16 @@ export const TOPIC_INFO: Record<Topic, TopicInfo> = {
     checkpoint: null,
     track: null,
     glyph: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
+  },
+  seo: {
+    label: 'SEO and AI search',
+    short: 'SEO',
+    kicker: 'Get found',
+    description:
+      'What AI is changing about search for ecommerce stores, what still works, and which claims to question.',
+    checkpoint: null,
+    track: null,
+    glyph: 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13M15.5 15.5L21 21M7.5 12l2-2 1.5 1.5 2.5-3',
   },
   operator: {
     label: 'Operator notes',

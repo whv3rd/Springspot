@@ -20,7 +20,7 @@ Set up the foundation right, give AI the rules, then just talk. It applies to ev
 
 Every post has three kinds of label, all from `src/lib/topics.ts`:
 
-- **Topic** (`topic:`, required, one): the post's group, its "club". There is one topic per checkpoint (`design-system`, `ai-design`, `platform-mcp`, `marketing-mcp`, `processes`), one per part of getting there (`score`, `stack`, `working-together`), and `foundations`, `build-qa`, `security`, `operator` and `labs`. The topic sets the post's colour, glyph, badge, social card and breadcrumb, and it gets a page at `/blog/topics/<topic>`.
+- **Topic** (`topic:`, required, one): the post's group, its "club". There is one topic per checkpoint (`design-system`, `ai-design`, `platform-mcp`, `marketing-mcp`, `processes`), one per part of getting there (`score`, `stack`, `working-together`), and `foundations`, `build-qa`, `security`, `seo`, `operator` and `labs`. The topic sets the post's colour, glyph, badge, social card and breadcrumb, and it gets a page at `/blog/topics/<topic>`.
 - **Tags** (`tags:`, one to six): from the fixed vocabulary in `TAG_LABELS` (tools like `shopify` or `klaviyo`, practices like `segmentation`, business themes like `costs`). Each tag gets a page at `/blog/tags/<tag>`. Add a tag to the vocabulary before using it; the tests reject unknown tags.
 - **Series** (`series: { name, part }`, optional): numbered parts of a multi-post series, shown as "Part n" with a series box linking the parts.
 

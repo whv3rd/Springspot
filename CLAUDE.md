@@ -15,6 +15,7 @@ Detail lives in `docs/`:
 - **Styling:** plain CSS with custom properties as design tokens (`src/styles/tokens.css`), mirroring the future Figma design system. No CSS framework.
 - **Email:** Klaviyo free tier via the client subscribe endpoint; public site key in env.
 - **No offerings:** Springspot sells no services, tiers or packages (see `docs/concept.md`). Will's advisory work lives at willvinton.com/advisory.
+- **Areas:** `/security` and `/seo` explain, they don't sell. SEO claims always link to a source; never promise a ranking (see README, "Areas").
 
 ## Conventions
 

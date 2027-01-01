@@ -44,6 +44,8 @@ Decided January 2027: Springspot is the threshold AI unlocks for ecommerce. It d
 
 Will's advisory work lives under his own name at willvinton.com/advisory. Springspot links to it from the home page and About, and nowhere else sells.
 
+**Security and SEO** are areas Springspot explains (`/security`, `/seo`), not services. SEO is there because AI is changing search quickly and a lot of the advice has no source behind it, so that page always cites its own.
+
 The Path's build guides, templates and workflows are marked "Not out yet". Whether they're ever sold, as courses or digital products, is open.
 
 ## Branded terms

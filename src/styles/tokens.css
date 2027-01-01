@@ -85,6 +85,7 @@
   --topic-working-together: var(--palette-amber-700);
   --topic-build-qa: #566610;
   --topic-security: #343f86;
+  --topic-seo: #8a4b08;
   --topic-operator: #7a4a2a;
   --topic-labs: #8b2a8b;
   --color-accent-hover: var(--palette-brick-600);
@@ -197,6 +198,7 @@
     --topic-working-together: var(--palette-amber-300);
     --topic-build-qa: #c3d36b;
     --topic-security: #aab4f0;
+    --topic-seo: #f0b878;
     --topic-operator: #e0b48c;
     --topic-labs: #e8a2e8;
 
@@ -239,6 +241,7 @@
   --topic-working-together: var(--palette-amber-300);
   --topic-build-qa: #c3d36b;
   --topic-security: #aab4f0;
+  --topic-seo: #f0b878;
   --topic-operator: #e0b48c;
   --topic-labs: #e8a2e8;
 
