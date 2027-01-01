@@ -13,13 +13,13 @@ const tracks = TRACKS.filter((t) => TRACK_INFO[t].checkpoint !== null);
   pageType="CollectionPage"
   breadcrumbs={[{ name: 'The Path', path: '/path' }]}
   title="The Path: five tracks to an AI-run ecommerce business"
-  description="Five tracks, one per Springspot checkpoint, each in the same six parts. Overviews, requirements and checklists are free."
+  description="Five tracks, one per Springspot checkpoint, each in the same six parts. Overviews, requirements and checklists are open now."
 >
   <div class="container page">
     <PageHeader
       eyebrow="The Path"
       title="One track per checkpoint"
-      lede="Each track builds one of the five Springspot checkpoints. Every track has the same six parts. The overview, requirements and checklist are free. The build guide, templates and workflows are in the Path."
+      lede="Each track builds one of the five Springspot checkpoints. Every track has the same six parts. The overview, requirements and checklist are open now. The build guide, templates and workflows come later."
     />
 
     <section aria-labelledby="start-title">
@@ -27,7 +27,7 @@ const tracks = TRACKS.filter((t) => TRACK_INFO[t].checkpoint !== null);
         Start here
       </h2>
       <Card
-        eyebrow="Free guide"
+        eyebrow="Guide"
         title={start.title}
         description={start.description}
         href={trackHref('start-here')}
@@ -57,8 +57,8 @@ const tracks = TRACKS.filter((t) => TRACK_INFO[t].checkpoint !== null);
         The same six parts in every track
       </h2>
       <p class="section-lede">
-        Anything that explains what or why is free. Anything you could follow step by step to build
-        it is paid.
+        Start with the parts that explain what a checkpoint is and what it takes. The step-by-step
+        parts come later.
       </p>
       <ol class="parts">
         {PARTS.map((part, i) => (

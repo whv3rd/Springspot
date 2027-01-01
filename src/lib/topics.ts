@@ -17,6 +17,7 @@ export const TOPICS = [
   'working-together',
   'build-qa',
   'security',
+  'seo',
   'operator',
   'labs',
 ] as const;
@@ -122,11 +123,10 @@ export const TOPIC_INFO: Record<Topic, TopicInfo> = {
     glyph: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5',
   },
   'working-together': {
-    label: 'The Path and working together',
-    short: 'Working together',
+    label: 'The Path',
+    short: 'The Path',
     kicker: 'Get there',
-    description:
-      'The Springspot Path, the Startup and Advisory: the routes to Springspot, on your own or with help.',
+    description: 'The route to Springspot: five tracks that start from where you are now.',
     checkpoint: null,
     track: 'start-here',
     glyph: 'M5 19a2 2 0 1 0 0-.01M19 5a2 2 0 1 0 0-.01M7 19h5a3 3 0 0 0 0-6h-1a3 3 0 0 1 0-6h6',
@@ -150,6 +150,16 @@ export const TOPIC_INFO: Record<Topic, TopicInfo> = {
     checkpoint: null,
     track: null,
     glyph: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
+  },
+  seo: {
+    label: 'SEO and AI search',
+    short: 'SEO',
+    kicker: 'Get found',
+    description:
+      'What AI is changing about search for ecommerce stores, what still works, and which claims to question.',
+    checkpoint: null,
+    track: null,
+    glyph: 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13M15.5 15.5L21 21M7.5 12l2-2 1.5 1.5 2.5-3',
   },
   operator: {
     label: 'Operator notes',

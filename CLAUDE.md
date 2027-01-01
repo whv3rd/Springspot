@@ -1,6 +1,6 @@
 # Springspot
 
-Education-first site (blog + docs + paid library) for **Springspot**: the threshold where a small/mid-sized ecommerce business has design, platform and marketing systems connected to AI through MCPs, so one operator or a small team can run it. Brand: **Springspot AI**, domain springspot.ai (renamed from Springboard, then briefly Springsboard; the domain is available but not yet registered). Tagline: "Your jumping-off point to run leaner, launch more and scale without adding headcount." Owner: Will Vinton.
+Education-first site (blog + docs) for **Springspot**: the threshold where a small/mid-sized ecommerce business has design, platform and marketing systems connected to AI through MCPs, so one operator or a small team can run it. Brand: **Springspot AI**, domain springspot.ai (renamed from Springboard, then briefly Springsboard; the domain is available but not yet registered). Tagline: "Your jumping-off point to run leaner, launch more and scale without adding headcount." Owner: Will Vinton.
 
 Detail lives in `docs/`:
 
@@ -14,15 +14,16 @@ Detail lives in `docs/`:
 - **Cloudflare Pages** — auto-deploy from `main`, preview deploys on PRs.
 - **Styling:** plain CSS with custom properties as design tokens (`src/styles/tokens.css`), mirroring the future Figma design system. No CSS framework.
 - **Email:** Klaviyo free tier via the client subscribe endpoint; public site key in env.
-- **Paid content:** not live in Phase 1. Gated parts render a teaser + paywall CTA to `/pricing`. Phase 2 gating via Shopify Basic customer accounts (fallback: Ghost).
+- **No offerings:** Springspot sells no services, tiers or packages (see `docs/concept.md`). Will's advisory work lives at willvinton.com/advisory.
+- **Areas:** `/security` and `/seo` explain, they don't sell. SEO claims always link to a source; never promise a ranking (see README, "Areas").
 
 ## Conventions
 
-- **Paywall rule:** explains _what_ or _why_ → free. Step-by-step _how to build_ → paid. Mark with `access: free | paid` frontmatter.
-- **Path content:** 5 tracks × the same 6 parts (overview, requirements, build-guide, templates, workflows, checklist). Overview, requirements, checklist are free; the rest paid.
+- **Path parts:** explains _what_ or _why_ → open. Step-by-step _how to build_ → shown as "Not out yet". Marked with `access: free | paid` frontmatter.
+- **Path content:** 5 tracks × the same 6 parts (overview, requirements, build-guide, templates, workflows, checklist). Overview, requirements, checklist are open; the rest aren't out yet.
 - **Blog structure:** every post has one `topic` (its group: colour, glyph, badge, topic page), one to six `tags` from a fixed vocabulary, and optionally a `series`. All three live in `src/lib/topics.ts`; see `docs/blog-roadmap.md`. Future-dated posts are scheduled and go live on their date.
 - **Score:** 5 checkpoints × 0–4, total × 5 → 0–100. Levels: Grounded, Loading, Coiled, Launch-ready, Springspot (see blueprint).
-- **Branded terms:** Springspot Score, Stack, Startup, Path, Standard, Advisory and Springspot-ready are brands: bold and colour-coded in body copy (automatic in Markdown; `<BrandText>` in Astro copy). See `docs/concept.md`.
+- **Branded terms:** Springspot Score, Stack, Path, Standard and Springspot-ready are brands: bold and colour-coded in body copy (automatic in Markdown; `<BrandText>` in Astro copy). See `docs/concept.md`.
 - **Public copy never lists Springspot Stack products or prices** — only roughly what it costs and the jobs it covers.
 - **Voice:** practitioner, not pundit. Real workflows, real numbers. No hype.
 - **Analytics:** GA4 through GTM, via the shared helper `/analytics.js` (lives in whv3rd/willvinton.com; see its `TRACKING.md`). `<Button href>` is a `cta_click` by default; tag anything else with `data-track="event"` + `data-track-<param>`, and send form/Score outcomes with `track()` from `src/lib/analytics.ts`. Never send what someone typed.
@@ -35,7 +36,5 @@ Detail lives in `docs/`:
 
 - Register springspot.ai and move the site onto it (served at willvinton.com/springspot for now)
 - Final Score questions and weighting
-- Path and Path Team pricing
-- Phase 2 gating (Shopify customer accounts vs Ghost)
 - What can be shown publicly from Mishimoto and Brecks Brothers
 - Which portfolio brand becomes the public build log

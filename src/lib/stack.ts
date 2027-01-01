@@ -1,7 +1,7 @@
 // The Springspot Stack: the jobs it covers. The public site shows the job and a one-line
 // detail; the per-job breakdown (starting cost, what to look for, when to move up) sits
 // behind the email gate. No product names anywhere public: tools are chosen per business
-// in the Springspot Startup (see docs/concept.md for the internal reference).
+// by each business (see docs/concept.md for the internal reference).
 
 export interface StackJob {
   job: string;

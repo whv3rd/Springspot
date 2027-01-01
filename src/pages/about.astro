@@ -1,7 +1,7 @@
 ---
-import BrandText from '@/components/BrandText.astro';
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/Button.astro';
 import Callout from '@/components/Callout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 
@@ -17,7 +17,7 @@ const { Content } = await render(page);
   breadcrumbs={[{ name: page.data.title, path: '/about' }]}
 >
   <div class="container page">
-    <PageHeader eyebrow="About and advisory" title={page.data.title} lede={page.data.description} />
+    <PageHeader eyebrow="About" title={page.data.title} lede={page.data.description} />
 
     <div class="prose">
       <Content />
@@ -32,7 +32,7 @@ const { Content } = await render(page);
       <ul class="facts">
         <li>About 18 years in ecommerce.</li>
         <li>Deep on Shopify, Magento and Salesforce.</li>
-        <li>Consulting work behind more than $1.5B in realized ecommerce revenue.</li>
+        <li>More than $1.5B in new ecommerce revenue across brands he has led and advised.</li>
         <li>
           Leads digital experience and technology at a mid-sized ecommerce brand, and runs a brand
           portfolio that is being built to Springspot now.
@@ -63,35 +63,20 @@ const { Content } = await render(page);
       </Callout>
     </section>
 
-    <section id="advisory" class="advisory" aria-labelledby="advisory-title">
-      <p class="eyebrow">Springspot Advisory</p>
-      <h2 id="advisory-title" class="section-title">
-        Advisory: done with you
+    <section id="advisory" class="advice" aria-labelledby="advice-title">
+      <h2 id="advice-title" class="section-title">
+        Want to talk it through?
       </h2>
       <p class="section-lede">
-        For businesses that want help getting to Springspot. Priced by quote after a first call.
+        Springspot doesn't sell services. Will advises founder-led brands under his own name, on
+        platforms, growth, AI, hiring and the other decisions that come up on the way here.
       </p>
-      <ul class="facts">
-        <li>
-          <strong>Readiness audit.</strong> Where each of the five checkpoints stands today.
-        </li>
-        <li>
-          <strong>Hands-on build.</strong> Getting the checkpoints in place, together.
-        </li>
-        <li>
-          <strong>Optional ongoing operation.</strong> Running it with you after the build.
-        </li>
-      </ul>
-      {/* PLACEHOLDER: no booking service is set up yet. Adding one (e.g. a scheduler) needs
-          Will's approval under the ask-before-paid-service rule. */}
-      <Callout type="tip" title="Book a call">
-        <p>
-          <BrandText text="Booking opens soon. In the meantime, take the Score so the first call starts with data." />
-        </p>
-        <p>
-          <a href="/score">Take the Score</a>
-        </p>
-      </Callout>
+      <div class="actions">
+        <Button href="https://www.willvinton.com/advisory/">Will's advisory work</Button>
+        <Button href="/score" variant="secondary">
+          Take the Score
+        </Button>
+      </div>
     </section>
   </div>
 </BaseLayout>
@@ -118,7 +103,7 @@ const { Content } = await render(page);
     margin-top: var(--space-5);
   }
 
-  .advisory {
+  .advice {
     padding: var(--space-6);
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -126,7 +111,10 @@ const { Content } = await render(page);
     scroll-margin-top: var(--space-5);
   }
 
-  .advisory .section-title {
-    margin-top: var(--space-2);
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
   }
 </style>

@@ -7,16 +7,14 @@ import { brandHtml, brandSegments, rehypeBrandTerms } from '../src/lib/brand-ter
 
 test('finds each branded term with its family', () => {
   const families = brandSegments(
-    'The Springspot Score, the Springspot Stack, the Springspot Startup, the Springspot Path, Springspot Advisory, the Springspot Standard and Springspot-ready.',
+    'The Springspot Score, the Springspot Stack, the Springspot Path, the Springspot Standard and Springspot-ready.',
   )
     .filter((s) => s.family)
     .map((s) => `${s.text}:${s.family}`);
   assert.deepEqual(families, [
     'Springspot Score:score',
     'Springspot Stack:stack',
-    'Springspot Startup:path',
     'Springspot Path:path',
-    'Springspot Advisory:path',
     'Springspot Standard:stack',
     'Springspot-ready:score',
   ]);

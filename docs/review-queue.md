@@ -11,12 +11,6 @@ Last updated: 2026-10-21.
 - [ ] Keep the Mark Cuban framing for the 33 million figure, or cite the SBA directly? 📱
 - [ ] Naming: "Springspot Stack" for the stack and "Springspot-ready" for the seal. Keep, or riff? 📱
 
-## Springspot Startup
-
-- [ ] Price: a fixed price, "from $X", or quoted after a call (the page says quoted for now).
-- [ ] Scope and timeline: are the four steps on `/startup` right? How long does a Startup take? 📱
-- [ ] How Startup and Advisory fit together: Advisory is described as the ongoing help after the Startup. 📱
-
 ## Klaviyo (account: Springspot AI, public key TRKcd8)
 
 The site's forms subscribe to the **Email List** (`Y3mKEK`, single opt-in). The keys are set in the willvinton.com deploy, so the live Score and Stack breakdown collect emails once the open PRs merge and deploy. Sources: `springspot - score` (properties `springspot_score`, `springspot_level`, `weakest_checkpoint`) and `springspot - stack breakdown` (property `requested = stack_breakdown`).
@@ -71,7 +65,6 @@ Search the code for `DRAFT COPY` and `PLACEHOLDER`. The important ones:
 - [ ] Home headline: "Run the store with one operator, not five vendors." The "five" has no source. Keep, change or rewrite. 📱
 - [ ] `/about`: background and proof, case studies, public build log
 - [ ] `/springspot`: "What changes" cards and the audience one-liners
-- [ ] `/pricing`: Path and Path Team prices (open decision)
 
 ## Accounts and setup
 

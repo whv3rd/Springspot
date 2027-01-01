@@ -13,15 +13,14 @@ Last updated: 2026-10-21.
 
 ## Workstreams
 
-| #   | Workstream          | Owner                   | Status                           | Next step                                                 |
-| --- | ------------------- | ----------------------- | -------------------------------- | --------------------------------------------------------- |
-| 1   | Site build (M0–M5)  | Claude (build agents)   | M0, M1 in review; M2 in progress | Merge PRs in order; M3 Score after M2                     |
-| 2   | Blog content        | Content agent + Will    | 8 launch posts in review         | Agent drafts 2–3 posts a week once research is running    |
-| 3   | Research agent      | Scheduled agent         | Designing                        | Private repo, charter, test run, then schedule            |
-| 4   | Email list          | Will (account) + Claude | Not started                      | Will opens Klaviyo free account; Claude wires M3 sign-ups |
-| 5   | LinkedIn            | LinkedIn agent + Will   | Queued                           | Profile and positioning review, then a weekly post plan   |
-| 6   | Paid marketing      | Paid agent + Will       | Queued (after organic)           | Revisit once the site, Score and email flows are live     |
-| 7   | Offers and commerce | Will + Claude           | Queued (Phase 2)                 | Decide first paid offer and pricing                       |
+| #   | Workstream         | Owner                   | Status                           | Next step                                                 |
+| --- | ------------------ | ----------------------- | -------------------------------- | --------------------------------------------------------- |
+| 1   | Site build (M0–M5) | Claude (build agents)   | M0, M1 in review; M2 in progress | Merge PRs in order; M3 Score after M2                     |
+| 2   | Blog content       | Content agent + Will    | 8 launch posts in review         | Agent drafts 2–3 posts a week once research is running    |
+| 3   | Research agent     | Scheduled agent         | Designing                        | Private repo, charter, test run, then schedule            |
+| 4   | Email list         | Will (account) + Claude | Not started                      | Will opens Klaviyo free account; Claude wires M3 sign-ups |
+| 5   | LinkedIn           | LinkedIn agent + Will   | Queued                           | Profile and positioning review, then a weekly post plan   |
+| 6   | Paid marketing     | Paid agent + Will       | Queued (after organic)           | Revisit once the site, Score and email flows are live     |
 
 ## 1. Site build
 
@@ -66,21 +65,7 @@ After organic is working: site live, Score converting, email flows running.
 
 ## 7. Offers and commerce
 
-From free to high-touch, each step leads to the Springspot foundation. Prices are open.
-
-| Offer               | What it is                                                                 | Phase        |
-| ------------------- | -------------------------------------------------------------------------- | ------------ |
-| Free                | Blog, Springspot pages, Score total and level, free Path parts, newsletter | Now          |
-| Path                | Paid build guides, templates, prompts, MCP configs, workflows, gap report  | Phase 2      |
-| Path Team           | Path for multiple seats, team Score tracking, quarterly live Q&A           | Phase 2      |
-| Insider membership  | Will's daily insights and research digests, early access, member community | Phase 2      |
-| Live sessions       | Recurring live streams and Q&A on building to Springspot                   | Phase 2      |
-| Courses             | Structured, self-paced courses per checkpoint or for a whole team          | Phase 2+     |
-| 1:1 calls           | Paid personal calls with Will                                              | Phase 2      |
-| Springspot Advisory | Readiness audit, hands-on build, optional ongoing operation                | Now (quoted) |
-| Workshops           | Remote or on-site workshops introducing AI to a team, aimed at Springspot  | Now (quoted) |
-
-**Commerce backend:** Shopify Basic, per the handoff, with customer accounts gating paid content (Ghost is the fallback). Running it on Shopify also makes it a live Track 3 demo.
+None. Decided January 2027: Springspot has no services, tiers or pricing (see `concept.md`). Advisory work lives at willvinton.com/advisory. Courses or digital products remain a possibility, not a plan.
 
 ## Launch gate
 
@@ -98,8 +83,5 @@ Nothing launches until Will says so. Before the public launch, Claude checks in 
 
 - Brand and domain (Springs Consulting / Springs Digital / other)
 - Final Score questions and weighting
-- Pricing for Path, Path Team and the new offers
-- Phase 2 gating (Shopify customer accounts vs Ghost)
 - What can be shown publicly from Mishimoto and Brecks Brothers
 - Which portfolio brand becomes the public build log
-- Which paid offer launches first

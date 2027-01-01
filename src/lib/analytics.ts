@@ -24,10 +24,6 @@ export const STACK_FORM = {
   form_id: 'stack_breakdown',
   form_name: 'Springspot Stack breakdown',
 } as const;
-export const SECURITY_CONTACT_FORM = {
-  form_id: 'security_contact',
-  form_name: 'Springspot Security contact',
-} as const;
 
 /** Newsletter signup forms, one id per place (see NewsletterLocation in klaviyo.ts). */
 export const NEWSLETTER_FORMS = {

@@ -8,20 +8,19 @@ An education-first hub (blog + docs + paid library) that does three jobs, in ord
 
 1. **Earn trust** — blog proving expertise in ecommerce + AI.
 2. **Define the destination** — what Springspot is, and the Springspot Score.
-3. **Sell the route** — the Path docs (paid), plus advisory.
+3. **Show the route** — the Path. Springspot has no offerings; see `concept.md`.
 
-**Paywall rule:** anything that explains **what** or **why** is free. Anything you could follow step by step to **build** it is paid.
+**What's open:** anything that explains **what** or **why**. The step-by-step **build** parts are marked "Not out yet" (`access: paid` in frontmatter).
 
 ## Sitemap
 
 - **Home**
 - **Blog** — Operator diaries, Teardowns, Free playbooks, The shift
-- **Springspot** — What it is, The five checkpoints, Who it's for, Solo and team tiers
-- **The Score** — Free self-assessment, Total score and level, Gap report (paid)
-- **The Path** (paid core) — Start here (free), Track 1–5 (one per checkpoint)
-- **Springspot Startup** — The entry package: assessment, stack plan, setup, process handoff
-- **Pricing** — Free, Path, Path Team, Springspot Startup, Springspot Advisory
-- **About & Advisory** — Background and proof, Case studies, Public build log, Book a call
+- **Springspot** — What it is, The five checkpoints, Who it's for, Solo or small team
+- **The Score** — Free self-assessment, Total score and level, link to the Path checklists
+- **The Path** — Start here, Track 1–5 (one per checkpoint)
+- **Areas** — Springspot Security, Springspot SEO: what AI changes, what to be wary of
+- **About** — Background and proof, Case studies, Public build log, link to Will's advisory work
 
 ## The Springspot Score
 
@@ -71,16 +70,6 @@ Tracks:
 
 A short **Start here** guide (free) sits above all tracks.
 
-## Pricing tiers
-
-| Tier                | For                    | Unlocks                                                                                                                | Price  |
-| ------------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------ |
-| Free                | Anyone                 | Blog, Springspot pages, Score total + level, track overviews, requirements, checklists, newsletter                     | $0     |
-| Path                | Solo operators         | All build guides, templates, prompts, MCP configs, workflows, full gap report                                          | TBD    |
-| Path Team           | Small teams            | Path for multiple seats, team Score tracking, quarterly live Q&A                                                       | TBD    |
-| Springspot Startup  | Getting started        | Business and stack assessment, Springspot Stack chosen for the business, setup connected to AI, processes written down | Quoted |
-| Springspot Advisory | Ongoing, done with you | Readiness audit, hands-on build, optional ongoing operation                                                            | Quoted |
-
 ## Content pillars
 
 - **Operator diaries**
@@ -92,4 +81,4 @@ A short **Start here** guide (free) sits above all tracks.
 
 ## Conversion flow
 
-Blog/playbook → take the Score (email required for results) → level + next step + Klaviyo nurture flow by level → paywall inside a track's build guide → join Path / Path Team or book Advisory.
+Blog/playbook → take the Score (email required for results) → level + next step + Klaviyo nurture flow by level → the matching Path track → newsletter. People who want advice go to willvinton.com/advisory.
