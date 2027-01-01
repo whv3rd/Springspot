@@ -49,4 +49,4 @@ The rule tests live in the repo's `tests/ball-family.test.mjs` (kept out of `pub
 
 ## Where it lives
 
-This folder sits in the Springspot site repo at `public/labs/ball-family/`. Astro copies everything in `public/` to the live site as is, so there is no build step for the game: merge to `main` and Cloudflare Pages deploys it with the site. The repo's ESLint and Prettier skip `public/labs/`.
+This folder sits in the Springspot site repo at `public/labs/ball-family/`. Astro copies everything in `public/` to the live site as is, so there is no build step for the game: merge to `main` and it ships with the site. The live copy at willvinton.com/springspot is built by the willvinton.com repo's deploy, which picks up Springspot's `main` daily at 10:17 UTC, or straight away if you run that workflow by hand. The repo's ESLint and Prettier skip `public/labs/`.

@@ -6,7 +6,7 @@ A kids' web game made by a dad and his son (Springspot Labs). Characters were in
 ## Stack (decided)
 - Plain HTML + CSS + vanilla JavaScript, Canvas 2D. **No Three.js, no game engine, no framework, no build step.**
 - Classic `<script>` tags loaded in order from `index.html`, sharing one global namespace `window.BF`. (Not ES modules, so `index.html` also works when opened straight from disk.)
-- Hosting: lives in the Springspot repo at `public/labs/ball-family/`, copied as is to the live site (willvinton.com/springspot/labs/ball-family/) by Astro and deployed with it on Cloudflare Pages. Use relative paths only, so it works under any base path.
+- Hosting: lives in the Springspot repo at `public/labs/ball-family/`, copied as is into the site build by Astro. The live copy (willvinton.com/springspot/labs/ball-family/) is built by the whv3rd/willvinton.com deploy workflow, which runs on its own pushes, by hand, or daily at 10:17 UTC; that deploy's SEO check needs the description, canonical, Open Graph and Twitter tags in `index.html`'s head. Use relative paths only, so it works under any base path.
 - Tests: `tests/ball-family.test.mjs` at the repo root (pure logic only), run with `npm test`. ESLint and Prettier ignore `public/labs/`.
 
 ## Structure and rules
