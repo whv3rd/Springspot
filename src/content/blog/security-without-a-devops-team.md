@@ -78,7 +78,7 @@ Anything that isn't on the list gets blocked before it can try a password or a k
 
 ## You still can't watch it all yourself
 
-These four habits, and a few more, are how you protect yourself. I've been through enough incidents to know they work. But they all depend on someone noticing: a new patch, a key that's due, a strange login at 3am.
+These four habits, and a few more, are how you protect yourself. But they all depend on someone noticing: a new patch, a key that's due, a strange login at 3am.
 
 A solo operator doesn't have a team to monitor all of that. This is where AI earns its keep: listeners, scheduled jobs and agents that are always watching for new patches and threats, reminding you when keys are due, and reading your logs for anything unusual. That's the next post.
 
