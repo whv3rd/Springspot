@@ -59,7 +59,9 @@ Then there's the hands-on work. Loading products. Fixing attributes. Swapping ba
 
 That's the work I expect to go first. It follows rules, it repeats, and an AI connected to your store can already do a good share of it. It was never the best use of good people.
 
-<!-- WILL: Add one real example here: a hands-on task at one of your own brands that AI does now, and roughly how long it used to take. No company names. -->
+Here's what that looks like in practice. We had AI review recorded shopping sessions and write up what looked broken, which came to about 50 tickets. Nobody had to sit through the recordings or type the tickets. But when developers checked them, roughly half weren't bugs. They were shoppers mistyping a password or putting a coupon in the wrong box.
+
+The watching and the typing went to AI. Knowing which half mattered didn't.
 
 I use the word "operator" a lot on this site, so let me be clear. When I say [one operator can run the store](/blog/solo-and-team), I mean someone who decides and checks, with AI doing the hands-on part. That's a director's job in a small company. The operator who only enters data is the role that's going away.
 

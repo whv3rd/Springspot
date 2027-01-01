@@ -23,8 +23,6 @@ The Springspot Stack frees a small business from big platforms and big contracts
 
 Large companies have a security team for that. Small ones have the owner, at night, if at all.
 
-<!-- WILL: This is where your own story goes, if you want to tell it: going through an incident with a specialist firm, and what you would check first because of it. Keep it to two or three sentences, no company names. -->
-
 ## Four things to check first
 
 1. **Who can get in.** Who has admin, who left and still has a login, where two-step sign-in is missing, and which shared passwords live in a spreadsheet.
