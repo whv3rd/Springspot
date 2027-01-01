@@ -1,0 +1,12 @@
+{
+  "name": "The Ball Family",
+  "short_name": "Ball Family",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#FFF8EC",
+  "theme_color": "#FFF8EC",
+  "icons": [
+    { "src": "assets/characters/redy.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

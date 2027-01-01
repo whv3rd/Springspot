@@ -3,3 +3,5 @@ dist
 node_modules
 package-lock.json
 docs/SPRINGBOARD_HANDOFF.md
+# Springspot Labs games: plain browser scripts, kept as the game's own style
+public/labs/
