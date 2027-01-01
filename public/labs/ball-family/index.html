@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF8EC">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>The Ball Family</title>
+  <meta name="claude:search" content="A kids' web game starring the Ball family, round cartoon characters with faces. Pick a character, then roll down a grassy hill, tap to jump over rocks and logs, and answer a simple question at each checkpoint flag. A side-scrolling runner and learning game.">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/characters/redy.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- TITLE -->
+    <section class="screen" id="screen-title">
+      <div class="title-wrap">
+        <p class="eyebrow">Springspot Labs presents</p>
+        <h1>The Ball Family</h1>
+        <div class="lineup" id="title-lineup"></div>
+        <button class="btn btn-big" data-go="select">Play</button>
+      </div>
+    </section>
+
+    <!-- CHARACTER SELECT -->
+    <section class="screen" id="screen-select">
+      <header class="screen-head">
+        <button class="btn btn-ghost" data-go="title" aria-label="Back">Back</button>
+        <h2>Pick your Ball</h2>
+        <span class="spacer"></span>
+      </header>
+      <div class="char-grid" id="char-grid"></div>
+      <footer class="screen-foot">
+        <button class="btn btn-big" id="btn-confirm-char" disabled>Let's go!</button>
+      </footer>
+    </section>
+
+    <!-- GAME HUB -->
+    <section class="screen" id="screen-games">
+      <header class="screen-head">
+        <button class="btn btn-ghost" data-go="select" aria-label="Back">Back</button>
+        <h2>Pick a game</h2>
+        <img class="mini-me" id="hub-me" alt="">
+      </header>
+      <div class="game-grid" id="game-grid"></div>
+    </section>
+
+    <!-- PLAY (canvas + HUD) -->
+    <section class="screen" id="screen-play">
+      <canvas id="game-canvas"></canvas>
+      <div class="hud" id="hud">
+        <div class="hud-left">
+          <div class="hearts" id="hud-hearts"></div>
+        </div>
+        <div class="hud-mid">
+          <div class="hud-label" id="hud-label"></div>
+          <div class="progress"><div class="progress-fill" id="hud-progress"></div></div>
+        </div>
+        <div class="hud-right">
+          <button class="btn btn-round" id="btn-pause" aria-label="Pause">II</button>
+        </div>
+      </div>
+      <div class="toast" id="toast"></div>
+      <div class="tap-hint" id="tap-hint">Tap to jump!</div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="screen" id="screen-results">
+      <div class="card results-card">
+        <img class="results-me" id="results-me" alt="">
+        <h2 id="results-title">You made it!</h2>
+        <div class="stars" id="results-stars"></div>
+        <p id="results-detail"></p>
+        <div class="btn-col">
+          <button class="btn btn-big" id="btn-replay">Play again</button>
+          <button class="btn" data-go="games">Pick another game</button>
+          <button class="btn btn-ghost" data-go="select">Change my Ball</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODALS -->
+    <div class="modal" id="modal-question" aria-modal="true" role="dialog">
+      <div class="card question-card">
+        <div class="q-badge" id="q-badge">Checkpoint!</div>
+        <h2 class="q-prompt" id="q-prompt"></h2>
+        <button class="btn btn-ghost btn-small" id="btn-read" type="button">Read it to me</button>
+        <div class="q-choices" id="q-choices"></div>
+        <p class="q-feedback" id="q-feedback"></p>
+      </div>
+    </div>
+
+    <div class="modal" id="modal-pause" aria-modal="true" role="dialog">
+      <div class="card">
+        <h2>Paused</h2>
+        <div class="btn-col">
+          <button class="btn btn-big" id="btn-resume">Keep going</button>
+          <button class="btn" id="btn-sound">Sound: on</button>
+          <button class="btn btn-ghost" id="btn-quit">Quit to games</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="modal-message" aria-modal="true" role="dialog">
+      <div class="card">
+        <h2 id="msg-title"></h2>
+        <p id="msg-body"></p>
+        <div class="btn-col"><button class="btn btn-big" id="msg-btn">OK</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Plain scripts, loaded in order. No build step: open index.html or serve the folder. -->
+  <script src="js/config.js"></script>
+  <script src="js/data/characters.js"></script>
+  <script src="js/data/questions.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/audio.js"></script>
+  <script src="js/core/assets.js"></script>
+  <script src="js/core/input.js"></script>
+  <script src="js/core/loop.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/core/quiz.js"></script>
+  <script src="js/games/registry.js"></script>
+  <script src="js/games/hill-roll/logic.js"></script>
+  <script src="js/games/hill-roll/render.js"></script>
+  <script src="js/games/hill-roll/hill-roll.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
