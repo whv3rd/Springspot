@@ -122,11 +122,10 @@ export const TOPIC_INFO: Record<Topic, TopicInfo> = {
     glyph: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5',
   },
   'working-together': {
-    label: 'The Path and working together',
-    short: 'Working together',
+    label: 'The Path',
+    short: 'The Path',
     kicker: 'Get there',
-    description:
-      'The Springspot Path, the Startup and Build Partner: the routes to Springspot, on your own or with help.',
+    description: 'The route to Springspot: five tracks that start from where you are now.',
     checkpoint: null,
     track: 'start-here',
     glyph: 'M5 19a2 2 0 1 0 0-.01M19 5a2 2 0 1 0 0-.01M7 19h5a3 3 0 0 0 0-6h-1a3 3 0 0 1 0-6h6',

@@ -38,20 +38,17 @@ Claude Pro checked 2026-11-09; the rest need confirming (see `review-queue.md`).
 - **The seal:** reaching the top Score level makes a stack **Springspot-ready** (see `site-blueprint.md`).
 - Post: `src/content/blog/the-springspot-stack.md`.
 
-## The Springspot Startup
+## Springspot has no offerings
 
-The entry package Will sells: where working together begins. Page: `/startup`.
+Decided January 2027: Springspot is the threshold AI unlocks for ecommerce. It doesn't sell services, packages or tiers. The Springspot Startup, Springspot Build Partner (earlier Springspot Advisory), Path Team and the pricing page were removed.
 
-1. **Assess the business** — starting from the Springspot Score and the business's requirements.
-2. **Plan the Springspot Stack** — keep the tools that do the job; layer in missing pieces chosen for the business's requirements.
-3. **Set it up and connect it to AI** — design system, store and catalog, email and SMS, reviews.
-4. **Hand over the processes** — core workflows written down and repeatable, leading into the Springspot Path.
+Will's advisory work lives under his own name at willvinton.com/advisory. Springspot links to it from the home page and About, and nowhere else sells.
 
-Price, scope and timeline are open (see `review-queue.md`). Springspot Build Partner is the ongoing, done-with-you help after the Startup.
+The Path's build guides, templates and workflows are marked "Not out yet". Whether they're ever sold, as courses or digital products, is open.
 
 ## Branded terms
 
-Named Springspot things are brands: **Springspot Score**, **Springspot Stack**, **Springspot Startup**, **Springspot Path**, **Springspot Standard**, **Springspot Build Partner** and **Springspot-ready** (plus the short forms "the Score" and "the Path"). Every mention in body copy is bold and colour-coded by family: score (brick: Score, Springspot-ready), stack (teal: Stack, Standard), path (amber: Startup, Path, Build Partner). It is automatic for Markdown and frontmatter text (`src/lib/brand-terms.ts`); hand-written Astro copy uses `<BrandText>`. Nav labels, buttons, eyebrows and titles stay plain.
+Named Springspot things are brands: **Springspot Score**, **Springspot Stack**, **Springspot Path**, **Springspot Standard** and **Springspot-ready** (plus the short forms "the Score" and "the Path"). Every mention in body copy is bold and colour-coded by family: score (brick: Score, Springspot-ready), stack (teal: Stack, Standard), path (amber: Path). It is automatic for Markdown and frontmatter text (`src/lib/brand-terms.ts`); hand-written Astro copy uses `<BrandText>`. Nav labels, buttons, eyebrows and titles stay plain.
 
 ## Tiers of operation
 

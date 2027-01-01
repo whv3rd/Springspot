@@ -1,6 +1,6 @@
 ---
 title: Start here
-description: What the Path is, how it's organised, which parts are free, and which track to start with.
+description: What the Path is, how it's organised, which parts are open now, and which track to start with.
 track: start-here
 part: overview
 order: 0
@@ -25,22 +25,20 @@ There are five tracks, one for each Springspot checkpoint:
 
 Every track has the same six parts, so once you know your way around one, you know your way around all of them.
 
-| Part                 | What it covers                                  | Access |
+| Part                 | What it covers                                  | Status |
 | -------------------- | ----------------------------------------------- | ------ |
-| Overview             | What the checkpoint is, and why it matters      | Free   |
-| Requirements         | What you need in place before you start         | Free   |
-| Build guide          | The build, step by step                         | Paid   |
-| Templates and assets | Figma files, prompts, MCP configs, process maps | Paid   |
-| Workflows            | Day-to-day recipes once the checkpoint is built | Paid   |
-| Checklist            | What earns a 4, so you know when you're done    | Free   |
+| Overview             | What the checkpoint is, and why it matters      | Open   |
+| Requirements         | What you need in place before you start         | Open   |
+| Build guide          | The build, step by step                         | Later  |
+| Templates and assets | Figma files, prompts, MCP configs, process maps | Later  |
+| Workflows            | Day-to-day recipes once the checkpoint is built | Later  |
+| Checklist            | What earns a 4, so you know when you're done    | Open   |
 
-## What's free, and why
+## What's open now
 
-The rule is simple. Anything that explains **what** or **why** is free. Anything you could follow step by step to **build** it is in the Path.
+You can read every overview, every list of requirements and every checklist, across all five tracks. That's enough to decide whether this is worth doing, see where you stand, and plan the work.
 
-So you can read every overview, every list of requirements and every checklist, across all five tracks, without paying. That's enough to decide whether this is worth doing, see where you stand, and plan the work.
-
-The build guides, templates and workflows are where the trial and error has already been done for you. That's what the [Path](/pricing) is for.
+The build guides, templates and workflows come later.
 
 ## The recommended order
 
@@ -76,7 +74,7 @@ One exception: if your score lands in **Grounded** (25 or under), start with the
 1. Read the **overview**, and decide whether this checkpoint matters for your store right now.
 2. Go through the **requirements**, and collect what's missing before you build anything.
 3. Read the **checklist** before you build, so you know what a 4 looks like.
-4. Build it, with the build guide, templates and workflows.
+4. Build it. The build guide, templates and workflows will help here once they're out.
 5. Come back to the checklist, and take the Score again.
 
 ## Solo or small team

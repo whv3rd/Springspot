@@ -1,7 +1,7 @@
 ---
-import BrandText from '@/components/BrandText.astro';
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/Button.astro';
 import Callout from '@/components/Callout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 
@@ -17,11 +17,7 @@ const { Content } = await render(page);
   breadcrumbs={[{ name: page.data.title, path: '/about' }]}
 >
   <div class="container page">
-    <PageHeader
-      eyebrow="About and working together"
-      title={page.data.title}
-      lede={page.data.description}
-    />
+    <PageHeader eyebrow="About" title={page.data.title} lede={page.data.description} />
 
     <div class="prose">
       <Content />
@@ -67,38 +63,20 @@ const { Content } = await render(page);
       </Callout>
     </section>
 
-    <section id="build-partner" class="build-partner" aria-labelledby="build-partner-title">
-      <p class="eyebrow">Springspot Build Partner</p>
-      <h2 id="build-partner-title" class="section-title">
-        Build Partner: done with you
+    <section id="advisory" class="advice" aria-labelledby="advice-title">
+      <h2 id="advice-title" class="section-title">
+        Want to talk it through?
       </h2>
       <p class="section-lede">
-        For businesses that want help getting to Springspot. Priced by quote after a first call.
+        Springspot doesn't sell services. Will advises founder-led brands under his own name, on
+        platforms, growth, AI, hiring and the other decisions that come up on the way here.
       </p>
-      <ul class="facts">
-        <li>
-          <strong>Readiness audit.</strong> Where each of the five checkpoints stands today.
-        </li>
-        <li>
-          <strong>Hands-on build.</strong> Getting the checkpoints in place, together.
-        </li>
-        <li>
-          <strong>Optional ongoing operation.</strong> Running it with you after the build.
-        </li>
-      </ul>
-      <Callout type="tip" title="Start a conversation">
-        <p>
-          <BrandText text="Send a note and Will replies within two business days. Taking the Score first helps, so the first call starts with data." />
-        </p>
-        <p>
-          <a href="https://www.willvinton.com/#contact">Send a note</a> or{' '}
-          <a href="/score">take the Score</a>
-        </p>
-      </Callout>
-      <p class="advice">
-        Want advice rather than a build? Will also{' '}
-        <a href="https://www.willvinton.com/advisory/">advises founder-led brands</a>.
-      </p>
+      <div class="actions">
+        <Button href="https://www.willvinton.com/advisory/">Will's advisory work</Button>
+        <Button href="/score" variant="secondary">
+          Take the Score
+        </Button>
+      </div>
     </section>
   </div>
 </BaseLayout>
@@ -125,7 +103,7 @@ const { Content } = await render(page);
     margin-top: var(--space-5);
   }
 
-  .build-partner {
+  .advice {
     padding: var(--space-6);
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -133,11 +111,10 @@ const { Content } = await render(page);
     scroll-margin-top: var(--space-5);
   }
 
-  .build-partner .section-title {
-    margin-top: var(--space-2);
-  }
-
-  .advice {
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
     margin-top: var(--space-5);
   }
 </style>

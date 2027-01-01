@@ -18,7 +18,7 @@ faq:
   - question: 'How much does the Springspot Stack cost to run?'
     answer: 'Roughly $100 a month to start, paid directly to the tool vendors. It grows with you: you move up a plan only when revenue or volume asks for it.'
   - question: 'Which tools are in the Springspot Stack?'
-    answer: 'It depends on your business. If you already have tools that do the job, you keep them. Where something is missing, we layer in a tool chosen for your requirements. That analysis and setup is the Springspot Startup.'
+    answer: 'It depends on your business. If you already have tools that do the job, you keep them. Where something is missing, add a tool chosen for your requirements.'
   - question: 'Do I need Salesforce Commerce Cloud or Adobe Experience Manager to look and run like a big brand?'
     answer: 'No. Those platforms are built for large teams and are typically licensed in the six figures a year. A small business gets the same outcomes, an on-brand site, automated email and collected reviews, from tools that cost tens of dollars a month.'
   - question: 'Is Springspot a piece of software I buy?'
@@ -53,9 +53,7 @@ All of it, connected to AI, runs for roughly $100 a month to start. You pay the 
 
 ## Your tools, not our favourites
 
-There's no fixed shopping list. If you already have tools that do these jobs, bring them. Where something is missing, we layer in a new tool based on your business requirements, not on what we like, what you like, or what somebody else likes. We look at what's right for your business, then build the stack around it.
-
-That analysis and setup is the [Springspot Startup](/startup): the package that gets your stack chosen, connected and running.
+There's no fixed shopping list. If you already have tools that do these jobs, bring them. Where something is missing, add a tool based on your business requirements, not on what I like, what you like, or what somebody else likes. Work out what's right for your business, then build the stack around it.
 
 What's left is a set of processes: how a new product goes from idea to live page, how a campaign gets built, how reviews get asked for. That's what the [Path](/path) teaches, and it costs nothing to run once it's written down.
 
@@ -83,4 +81,4 @@ Sometimes the iteration happens before you even launch. You're learning as you b
 
 ## Where to start
 
-[Take the Springspot Score](/score). It takes a few minutes and tells you which part of your stack to connect first. If you'd rather have the stack chosen and set up for you, that's the [Springspot Startup](/startup).
+[Take the Springspot Score](/score). It takes a few minutes and tells you which part of your stack to connect first.

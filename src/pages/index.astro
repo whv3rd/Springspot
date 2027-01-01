@@ -28,8 +28,9 @@ const latest = (await getPublishedPosts()).slice(0, 3);
         Your jumping-off point to run leaner, launch more and scale without adding headcount.
       </p>
       <p class="hero__lede">
-        Springspot is the point where a small or mid-sized ecommerce business has its design,
-        platform and marketing systems connected to AI, so one operator or a small team can run it.
+        Springspot is the threshold AI unlocks for ecommerce: the point where a small or mid-sized
+        business has its design, platform and marketing systems connected to AI, so one operator or
+        a small team can run it.
       </p>
       <div class="actions">
         <Button href="/score" size="lg">
@@ -85,13 +86,10 @@ const latest = (await getPublishedPosts()).slice(0, 3);
           The whole store, for about $100 a month
         </h2>
         <p class="section-lede">
-          <BrandText text="The Springspot Stack covers everything a store runs on, for roughly $100 a month to start. Bring the tools you already have, or we layer in new ones based on what your business needs, not on what we like. No six-figure commerce platform required." />
-        </p>
-        <p class="section-lede">
-          <BrandText text="We choose and set up your stack in the Springspot Startup." />
+          <BrandText text="The Springspot Stack covers everything a store runs on, for roughly $100 a month to start. Bring the tools you already have, and add new ones only where your business needs them. No six-figure commerce platform required." />
         </p>
         <div class="actions">
-          <Button href="/startup">See the Springspot Startup</Button>
+          <Button href="/blog/the-springspot-stack">Read how it works</Button>
         </div>
       </div>
       <dl class="stack__list">
@@ -131,8 +129,8 @@ const latest = (await getPublishedPosts()).slice(0, 3);
         The Path
       </h2>
       <p class="section-lede">
-        One track per checkpoint, each in the same six parts. What and why is free. Step-by-step
-        build is paid.
+        One track per checkpoint, each in the same six parts. The overviews, requirements and
+        checklists are open now.
       </p>
       <ol class="parts">
         {PARTS.map((part) => (
@@ -168,17 +166,21 @@ const latest = (await getPublishedPosts()).slice(0, 3);
 
     <Newsletter location="home" />
 
-    <section class="band band--quiet" aria-labelledby="startup-title">
-      <p class="eyebrow">Springspot Startup</p>
-      <h2 id="startup-title" class="section-title">
-        Start on the right stack, set up for you
+    <section class="band band--quiet" aria-labelledby="advice-title">
+      <p class="eyebrow">Who's behind it</p>
+      <h2 id="advice-title" class="section-title">
+        There's nothing to buy here
       </h2>
       <p class="section-lede">
-        <BrandText text="The Springspot Startup assesses your business, chooses the Springspot Stack that fits it, and gets it set up and connected to AI. Bring your own tools or start fresh." />
+        Springspot is a place to get to, and you can get there on your own. Will Vinton writes it,
+        and advises a small number of founder-led brands on the same decisions.
       </p>
       <div class="actions">
-        <Button href="/startup" variant="secondary">
-          See the Springspot Startup
+        <Button href="/about" variant="secondary">
+          About Will
+        </Button>
+        <Button href="https://www.willvinton.com/advisory/" variant="ghost">
+          Will's advisory work
         </Button>
       </div>
     </section>

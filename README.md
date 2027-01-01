@@ -1,6 +1,6 @@
 # Springspot
 
-Education-first site (blog, docs and paid library) for Springspot — the point where one operator or a small team can run an ecommerce business on AI-connected design, platform and marketing systems. See `CLAUDE.md` and `docs/` for the concept and plan.
+Education-first site (blog and docs) for Springspot — the point where one operator or a small team can run an ecommerce business on AI-connected design, platform and marketing systems. See `CLAUDE.md` and `docs/` for the concept and plan.
 
 Built with [Astro](https://astro.build) + TypeScript as a static site, deployed on Cloudflare Pages.
 
@@ -38,7 +38,7 @@ All content is Markdown or MDX in `src/content/`, validated by the schemas in `s
 - `pillar`: `diary` | `teardown` | `playbook` | `shift`
 - `track`: `start-here` | `design-system` | `ai-design` | `platform-mcp` | `marketing-mcp` | `processes`
 - `part`: `overview` | `requirements` | `build-guide` | `templates` | `workflows` | `checklist`
-- `access`: `free` | `paid` — paid parts render `teaser` plus a paywall linking to `/pricing`.
+- `access`: `free` | `paid` — `paid` parts render `teaser` plus a "not out yet" note linking to `/path`.
 - `author`: an `authors` slug; defaults to `will-vinton`. Each author gets a page at `/authors/<slug>` listing their posts.
 - `takeaways`: optional list of short sentences, shown as a "Key takeaways" box under the title. Lead with the answer.
 - `faq`: optional list of `question` / `answer` pairs, shown after the post. Answers should stand on their own, since search and AI tools quote them out of context.
@@ -54,7 +54,7 @@ Every page gets its search and social metadata from `src/layouts/BaseLayout.astr
 - **Sitemap and feed:** `integrations/seo-output.mjs` writes `sitemap.xml` after the build from the finished pages (every indexable page, by canonical URL, with `lastmod` on posts) and adds trailing slashes to internal links. `src/pages/rss.xml.ts` is the blog's RSS feed. `robots.txt` lives at the domain root, in the willvinton.com repo.
 - **Internal links:** each post ends with three related posts (same pillar first), so nothing sits more than a couple of clicks from the blog index.
 
-Paywall rule: anything that explains _what_ or _why_ is free; anything you could follow step by step to _build_ it is paid. Default access per part lives in `src/lib/path.ts`.
+Anything that explains _what_ or _why_ is open; anything you could follow step by step to _build_ it is marked not out yet. Default access per part lives in `src/lib/path.ts`.
 
 ## Deploying to Cloudflare Pages
 

@@ -2,8 +2,8 @@
 // site. Every mention in body copy is set in bold and colour-coded by family:
 //   score: how you measure (Springspot Score, Springspot-ready)
 //   stack: what you run (Springspot Stack, Springspot Standard)
-//   path:  how you get there (Springspot Startup, Springspot Path, Springspot Build Partner)
-// The short forms "the Score" and "the Path" count too ("Path Team", a pricing tier,
+//   path:  how you get there (Springspot Path)
+// The short forms "the Score" and "the Path" count too ("Path Team", a dropped tier,
 // does not). Markdown is styled by rehypeBrandTerms; Astro copy uses <BrandText>.
 
 export type BrandFamily = 'score' | 'stack' | 'path';
@@ -14,14 +14,12 @@ const FAMILY: Record<string, BrandFamily> = {
   Score: 'score',
   'Springspot Stack': 'stack',
   'Springspot Standard': 'stack',
-  'Springspot Startup': 'path',
   'Springspot Path': 'path',
-  'Springspot Build Partner': 'path',
   Path: 'path',
 };
 
 const TERM =
-  /\bSpringspot(?:-ready\b| (?:Score|Stack|Startup|Path|Standard|Build Partner)\b)|(?<=\b[Tt]he )(?:Score|Path)\b(?! Team)/g;
+  /\bSpringspot(?:-ready\b| (?:Score|Stack|Path|Standard)\b)|(?<=\b[Tt]he )(?:Score|Path)\b(?! Team)/g;
 
 export interface Segment {
   text: string;

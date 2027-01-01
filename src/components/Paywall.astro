@@ -7,22 +7,22 @@ interface Props {
   title?: string;
 }
 
-const { teaser, title = 'This part is in the Path' } = Astro.props;
+const { teaser, title = "This part isn't out yet" } = Astro.props;
 ---
 
 <section class="paywall" aria-labelledby="paywall-title" data-track-location="paywall">
   {teaser && <p class="paywall__teaser">{teaser}</p>}
   <div class="paywall__gate">
-    <p class="eyebrow">Path members</p>
+    <p class="eyebrow">Coming later</p>
     <h2 id="paywall-title" class="paywall__title">
       {title}
     </h2>
     <p class="paywall__text">
-      The step-by-step build guide, templates, prompts, MCP configs and workflows are part of the
-      Path. The overview, requirements and checklist for every track stay free.
+      The build guides, templates and workflows come later. The overview, requirements and checklist
+      for every track are open now.
     </p>
     <div class="paywall__actions">
-      <Button href="/pricing">See Path pricing</Button>
+      <Button href="/path">See what's open</Button>
       <Button href="/score" variant="secondary">
         Take the Score
       </Button>
