@@ -1,7 +1,7 @@
 ---
 name: Will Vinton
 role: Ecommerce operator and founder of Springspot
-bio: Will Vinton has worked in ecommerce for about 18 years, deep on Shopify, Magento and Salesforce. His consulting work sits behind more than $1.5B in realized ecommerce revenue, and he is building his own brands to Springspot in public.
+bio: Will Vinton has worked in ecommerce for about 18 years, deep on Shopify, Magento and Salesforce. The brands he has led and advised have added more than $1.5B in new ecommerce revenue, and he is building his own brands to Springspot in public.
 image: /authors/will-vinton.jpg
 links:
   - label: willvinton.com

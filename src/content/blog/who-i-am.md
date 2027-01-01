@@ -7,7 +7,7 @@ topic: operator
 tags: [operating-model, shopify]
 takeaways:
   - 'Will Vinton has worked in ecommerce for about 18 years, deeply on Shopify, Magento and Salesforce Commerce.'
-  - 'His consulting work has been behind more than $1.5 billion in realized ecommerce revenue.'
+  - 'The brands he has led and advised have added more than $1.5 billion in new ecommerce revenue.'
   - 'The pattern he sees everywhere: the business wants to move faster than its dependencies allow.'
   - 'AI connected to Figma, Shopify and Klaviyo lets the operator with the idea do much of the specialist work, as long as the foundations are in place.'
 faq:
@@ -21,7 +21,7 @@ faq:
 
 I'm Will Vinton. I've worked in ecommerce for about eighteen years.
 
-Most of that time has been spent on the parts of the business customers never see: platforms, catalogs, integrations, site builds, and the teams and vendors that keep them running. I've worked deeply on Shopify, Magento and Salesforce Commerce, and my consulting work has been behind more than $1.5 billion in realized ecommerce revenue.
+Most of that time has been spent on the parts of the business customers never see: platforms, catalogs, integrations, site builds, and the teams and vendors that keep them running. I've worked deeply on Shopify, Magento and Salesforce Commerce, and the brands I've led and advised have added more than $1.5 billion in new ecommerce revenue.
 
 Today I direct ecommerce and consult across multiple brands, including a portfolio of my own. That mix keeps me close to both sides of the problem: the team that has to run the store every day, and the owner who has to pay for it.
 

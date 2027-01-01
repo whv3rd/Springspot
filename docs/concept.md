@@ -7,7 +7,7 @@ Source: `docs/SPRINGBOARD_HANDOFF.md` §1.
 Springspot is a **threshold a business reaches, not a product it buys**. It is the point where a small or mid-sized ecommerce business has its design, platform and marketing systems connected to AI through MCPs, so one operator or a small team can run what used to take dev teams, merchandisers and creatives.
 
 - **Brand:** lives under **Springs** (Springs Consulting / Springs Digital — name not final).
-- **Owner:** Will Vinton. About 18 years in ecommerce; deep on Shopify, Magento and Salesforce; consulting work behind more than $1.5B in realized ecommerce revenue. Leads Digital Experience & Technology at Mishimoto and runs the Brecks Brothers brand portfolio, where he is building to Springspot now.
+- **Owner:** Will Vinton. About 18 years in ecommerce; deep on Shopify, Magento and Salesforce; more than $1.5B in new ecommerce revenue across brands he has led and advised. Leads Digital Experience & Technology at Mishimoto and runs the Brecks Brothers brand portfolio, where he is building to Springspot now.
 - **Audience:** solo owner-operators, directors of ecommerce at mid-sized brands, and freelance operators.
 - **Promise:** less vendor dependence, faster execution, same platforms they already use.
 - **Voice:** practitioner, not pundit. Real workflows, real screenshots, real numbers.
