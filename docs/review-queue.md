@@ -15,7 +15,7 @@ Last updated: 2026-10-21.
 
 - [ ] Price: a fixed price, "from $X", or quoted after a call (the page says quoted for now).
 - [ ] Scope and timeline: are the four steps on `/startup` right? How long does a Startup take? 📱
-- [ ] How Startup and Advisory fit together: Advisory is described as the ongoing help after the Startup. 📱
+- [ ] How Startup and Build Partner (formerly Springspot Advisory) fit together: Build Partner is described as the ongoing help after the Startup. 📱
 
 ## Klaviyo (account: Springspot AI, public key TRKcd8)
 

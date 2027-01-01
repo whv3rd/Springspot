@@ -1,6 +1,6 @@
 ---
-title: 'Springspot Startup and Advisory: working together'
-description: 'What the Springspot Startup covers, what Springspot Advisory adds, and how to tell whether you need either, or just the Path.'
+title: 'Springspot Startup and Build Partner: working together'
+description: 'What the Springspot Startup covers, what Springspot Build Partner adds, and how to tell whether you need either, or just the Path.'
 date: 2026-12-23
 pillar: shift
 topic: working-together
@@ -9,12 +9,12 @@ takeaways:
   - 'The Springspot Startup is where working together begins: assess the business, plan the stack, set it up and connect it to AI, hand over the processes.'
   - "It starts from your Springspot Score and your business's requirements, not from a favourite set of tools."
   - 'Tools you already have stay where they do the job. Missing pieces are chosen for your requirements.'
-  - 'Springspot Advisory is the ongoing, done-with-you help after the Startup.'
+  - 'Springspot Build Partner is the ongoing, done-with-you help after the Startup.'
   - 'Both are quoted per business. The free Score is the first step either way.'
 faq:
   - question: 'What is the Springspot Startup?'
     answer: "Will Vinton's entry package for getting a business to Springspot: an assessment, a plan for the Springspot Stack, setting it up and connecting it to AI, and handing over written processes."
-  - question: 'What is Springspot Advisory?'
+  - question: 'What is Springspot Build Partner?'
     answer: 'Ongoing, done-with-you help after the Startup: a readiness audit, hands-on building toward Springspot and, if you want it, help running the operation.'
   - question: 'Do I have to switch platforms to work with Springspot?'
     answer: 'No. The Startup keeps the tools you already have wherever they do the job, and only adds what is missing for your requirements. No replatforming for its own sake.'
@@ -34,15 +34,17 @@ The Path is for operators who want to get to Springspot themselves. Plenty do. O
 
 **4. Hand over the processes.** The core workflows are written down and repeatable, so you or anyone on your team can run them, and grow into the [Path](/blog/the-springspot-path) from there.
 
-## Then, Advisory
+## Then, Build Partner
 
-The Startup gets the foundation in place. **Springspot Advisory** is for what comes after: ongoing, done-with-you help. That can mean a readiness audit, hands-on building toward the top Score level, and, if you want it, help running the operation while your team finds its feet.
+The Startup gets the foundation in place. **Springspot Build Partner** is for what comes after: ongoing, done-with-you help. That can mean a readiness audit, hands-on building toward the top Score level, and, if you want it, help running the operation while your team finds its feet.
 
 ## Which one fits
 
 - **The Path, on your own:** you have the time, you like building, and you mainly need the route and the templates.
 - **The Startup:** you want the foundation in place quickly and done right, then to run it yourself.
-- **Startup, then Advisory:** you want a partner while the business and the team grow into it.
+- **Startup, then Build Partner:** you want a partner while the business and the team grow into it.
+
+- **Advice only:** your team can do the building and you want a second opinion. That's [advisory](https://www.willvinton.com/advisory/), on my own site.
 
 None of these is a platform migration in disguise. The point of Springspot is less vendor dependence, not a new vendor.
 
@@ -56,4 +58,4 @@ I've spent about 18 years in ecommerce, across Shopify, Magento and Salesforce, 
 
 Both are quoted per business, because where you start decides how much there is to do. The free Score is the first step either way, and it makes the conversation much shorter.
 
-See the [Springspot Startup](/startup) for the details and how to get in touch, or take the [Score](/score) first.
+See the [Springspot Startup](/startup) for the details, [send me a note](https://www.willvinton.com/#contact), or take the [Score](/score) first.

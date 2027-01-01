@@ -17,7 +17,11 @@ const { Content } = await render(page);
   breadcrumbs={[{ name: page.data.title, path: '/about' }]}
 >
   <div class="container page">
-    <PageHeader eyebrow="About and advisory" title={page.data.title} lede={page.data.description} />
+    <PageHeader
+      eyebrow="About and working together"
+      title={page.data.title}
+      lede={page.data.description}
+    />
 
     <div class="prose">
       <Content />
@@ -63,10 +67,10 @@ const { Content } = await render(page);
       </Callout>
     </section>
 
-    <section id="advisory" class="advisory" aria-labelledby="advisory-title">
-      <p class="eyebrow">Springspot Advisory</p>
-      <h2 id="advisory-title" class="section-title">
-        Advisory: done with you
+    <section id="build-partner" class="build-partner" aria-labelledby="build-partner-title">
+      <p class="eyebrow">Springspot Build Partner</p>
+      <h2 id="build-partner-title" class="section-title">
+        Build Partner: done with you
       </h2>
       <p class="section-lede">
         For businesses that want help getting to Springspot. Priced by quote after a first call.
@@ -82,16 +86,19 @@ const { Content } = await render(page);
           <strong>Optional ongoing operation.</strong> Running it with you after the build.
         </li>
       </ul>
-      {/* PLACEHOLDER: no booking service is set up yet. Adding one (e.g. a scheduler) needs
-          Will's approval under the ask-before-paid-service rule. */}
-      <Callout type="tip" title="Book a call">
+      <Callout type="tip" title="Start a conversation">
         <p>
-          <BrandText text="Booking opens soon. In the meantime, take the Score so the first call starts with data." />
+          <BrandText text="Send a note and Will replies within two business days. Taking the Score first helps, so the first call starts with data." />
         </p>
         <p>
-          <a href="/score">Take the Score</a>
+          <a href="https://www.willvinton.com/#contact">Send a note</a> or{' '}
+          <a href="/score">take the Score</a>
         </p>
       </Callout>
+      <p class="advice">
+        Want advice rather than a build? Will also{' '}
+        <a href="https://www.willvinton.com/advisory/">advises founder-led brands</a>.
+      </p>
     </section>
   </div>
 </BaseLayout>
@@ -118,7 +125,7 @@ const { Content } = await render(page);
     margin-top: var(--space-5);
   }
 
-  .advisory {
+  .build-partner {
     padding: var(--space-6);
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -126,7 +133,11 @@ const { Content } = await render(page);
     scroll-margin-top: var(--space-5);
   }
 
-  .advisory .section-title {
+  .build-partner .section-title {
     margin-top: var(--space-2);
+  }
+
+  .advice {
+    margin-top: var(--space-5);
   }
 </style>

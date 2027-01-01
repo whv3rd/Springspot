@@ -126,7 +126,7 @@ export const TOPIC_INFO: Record<Topic, TopicInfo> = {
     short: 'Working together',
     kicker: 'Get there',
     description:
-      'The Springspot Path, the Startup and Advisory: the routes to Springspot, on your own or with help.',
+      'The Springspot Path, the Startup and Build Partner: the routes to Springspot, on your own or with help.',
     checkpoint: null,
     track: 'start-here',
     glyph: 'M5 19a2 2 0 1 0 0-.01M19 5a2 2 0 1 0 0-.01M7 19h5a3 3 0 0 0 0-6h-1a3 3 0 0 1 0-6h6',

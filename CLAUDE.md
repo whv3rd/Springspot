@@ -22,7 +22,7 @@ Detail lives in `docs/`:
 - **Path content:** 5 tracks × the same 6 parts (overview, requirements, build-guide, templates, workflows, checklist). Overview, requirements, checklist are free; the rest paid.
 - **Blog structure:** every post has one `topic` (its group: colour, glyph, badge, topic page), one to six `tags` from a fixed vocabulary, and optionally a `series`. All three live in `src/lib/topics.ts`; see `docs/blog-roadmap.md`. Future-dated posts are scheduled and go live on their date.
 - **Score:** 5 checkpoints × 0–4, total × 5 → 0–100. Levels: Grounded, Loading, Coiled, Launch-ready, Springspot (see blueprint).
-- **Branded terms:** Springspot Score, Stack, Startup, Path, Standard, Advisory and Springspot-ready are brands: bold and colour-coded in body copy (automatic in Markdown; `<BrandText>` in Astro copy). See `docs/concept.md`.
+- **Branded terms:** Springspot Score, Stack, Startup, Path, Standard, Build Partner and Springspot-ready are brands: bold and colour-coded in body copy (automatic in Markdown; `<BrandText>` in Astro copy). See `docs/concept.md`.
 - **Public copy never lists Springspot Stack products or prices** — only roughly what it costs and the jobs it covers.
 - **Voice:** practitioner, not pundit. Real workflows, real numbers. No hype.
 - **Analytics:** GA4 through GTM, via the shared helper `/analytics.js` (lives in whv3rd/willvinton.com; see its `TRACKING.md`). `<Button href>` is a `cta_click` by default; tag anything else with `data-track="event"` + `data-track-<param>`, and send form/Score outcomes with `track()` from `src/lib/analytics.ts`. Never send what someone typed.

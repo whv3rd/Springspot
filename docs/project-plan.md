@@ -68,17 +68,17 @@ After organic is working: site live, Score converting, email flows running.
 
 From free to high-touch, each step leads to the Springspot foundation. Prices are open.
 
-| Offer               | What it is                                                                 | Phase        |
-| ------------------- | -------------------------------------------------------------------------- | ------------ |
-| Free                | Blog, Springspot pages, Score total and level, free Path parts, newsletter | Now          |
-| Path                | Paid build guides, templates, prompts, MCP configs, workflows, gap report  | Phase 2      |
-| Path Team           | Path for multiple seats, team Score tracking, quarterly live Q&A           | Phase 2      |
-| Insider membership  | Will's daily insights and research digests, early access, member community | Phase 2      |
-| Live sessions       | Recurring live streams and Q&A on building to Springspot                   | Phase 2      |
-| Courses             | Structured, self-paced courses per checkpoint or for a whole team          | Phase 2+     |
-| 1:1 calls           | Paid personal calls with Will                                              | Phase 2      |
-| Springspot Advisory | Readiness audit, hands-on build, optional ongoing operation                | Now (quoted) |
-| Workshops           | Remote or on-site workshops introducing AI to a team, aimed at Springspot  | Now (quoted) |
+| Offer                    | What it is                                                                 | Phase        |
+| ------------------------ | -------------------------------------------------------------------------- | ------------ |
+| Free                     | Blog, Springspot pages, Score total and level, free Path parts, newsletter | Now          |
+| Path                     | Paid build guides, templates, prompts, MCP configs, workflows, gap report  | Phase 2      |
+| Path Team                | Path for multiple seats, team Score tracking, quarterly live Q&A           | Phase 2      |
+| Insider membership       | Will's daily insights and research digests, early access, member community | Phase 2      |
+| Live sessions            | Recurring live streams and Q&A on building to Springspot                   | Phase 2      |
+| Courses                  | Structured, self-paced courses per checkpoint or for a whole team          | Phase 2+     |
+| 1:1 calls                | Paid personal calls with Will                                              | Phase 2      |
+| Springspot Build Partner | Readiness audit, hands-on build, optional ongoing operation                | Now (quoted) |
+| Workshops                | Remote or on-site workshops introducing AI to a team, aimed at Springspot  | Now (quoted) |
 
 **Commerce backend:** Shopify Basic, per the handoff, with customer accounts gating paid content (Ghost is the fallback). Running it on Shopify also makes it a live Track 3 demo.
 

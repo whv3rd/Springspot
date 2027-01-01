@@ -8,7 +8,7 @@ An education-first hub (blog + docs + paid library) that does three jobs, in ord
 
 1. **Earn trust** — blog proving expertise in ecommerce + AI.
 2. **Define the destination** — what Springspot is, and the Springspot Score.
-3. **Sell the route** — the Path docs (paid), plus advisory.
+3. **Sell the route** — the Path docs (paid), plus Build Partner (done with you).
 
 **Paywall rule:** anything that explains **what** or **why** is free. Anything you could follow step by step to **build** it is paid.
 
@@ -20,8 +20,8 @@ An education-first hub (blog + docs + paid library) that does three jobs, in ord
 - **The Score** — Free self-assessment, Total score and level, Gap report (paid)
 - **The Path** (paid core) — Start here (free), Track 1–5 (one per checkpoint)
 - **Springspot Startup** — The entry package: assessment, stack plan, setup, process handoff
-- **Pricing** — Free, Path, Path Team, Springspot Startup, Springspot Advisory
-- **About & Advisory** — Background and proof, Case studies, Public build log, Book a call
+- **Pricing** — Free, Path, Path Team, Springspot Startup, Springspot Build Partner
+- **About & Build Partner** — Background and proof, Case studies, Public build log, Start a conversation
 
 ## The Springspot Score
 
@@ -73,13 +73,13 @@ A short **Start here** guide (free) sits above all tracks.
 
 ## Pricing tiers
 
-| Tier                | For                    | Unlocks                                                                                                                | Price  |
-| ------------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------ |
-| Free                | Anyone                 | Blog, Springspot pages, Score total + level, track overviews, requirements, checklists, newsletter                     | $0     |
-| Path                | Solo operators         | All build guides, templates, prompts, MCP configs, workflows, full gap report                                          | TBD    |
-| Path Team           | Small teams            | Path for multiple seats, team Score tracking, quarterly live Q&A                                                       | TBD    |
-| Springspot Startup  | Getting started        | Business and stack assessment, Springspot Stack chosen for the business, setup connected to AI, processes written down | Quoted |
-| Springspot Advisory | Ongoing, done with you | Readiness audit, hands-on build, optional ongoing operation                                                            | Quoted |
+| Tier                     | For                    | Unlocks                                                                                                                | Price  |
+| ------------------------ | ---------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------ |
+| Free                     | Anyone                 | Blog, Springspot pages, Score total + level, track overviews, requirements, checklists, newsletter                     | $0     |
+| Path                     | Solo operators         | All build guides, templates, prompts, MCP configs, workflows, full gap report                                          | TBD    |
+| Path Team                | Small teams            | Path for multiple seats, team Score tracking, quarterly live Q&A                                                       | TBD    |
+| Springspot Startup       | Getting started        | Business and stack assessment, Springspot Stack chosen for the business, setup connected to AI, processes written down | Quoted |
+| Springspot Build Partner | Ongoing, done with you | Readiness audit, hands-on build, optional ongoing operation                                                            | Quoted |
 
 ## Content pillars
 
@@ -92,4 +92,4 @@ A short **Start here** guide (free) sits above all tracks.
 
 ## Conversion flow
 
-Blog/playbook → take the Score (email required for results) → level + next step + Klaviyo nurture flow by level → paywall inside a track's build guide → join Path / Path Team or book Advisory.
+Blog/playbook → take the Score (email required for results) → level + next step + Klaviyo nurture flow by level → paywall inside a track's build guide → join Path / Path Team or contact Will about Build Partner.

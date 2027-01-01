@@ -47,11 +47,11 @@ The entry package Will sells: where working together begins. Page: `/startup`.
 3. **Set it up and connect it to AI** — design system, store and catalog, email and SMS, reviews.
 4. **Hand over the processes** — core workflows written down and repeatable, leading into the Springspot Path.
 
-Price, scope and timeline are open (see `review-queue.md`). Springspot Advisory is the ongoing, done-with-you help after the Startup.
+Price, scope and timeline are open (see `review-queue.md`). Springspot Build Partner is the ongoing, done-with-you help after the Startup.
 
 ## Branded terms
 
-Named Springspot things are brands: **Springspot Score**, **Springspot Stack**, **Springspot Startup**, **Springspot Path**, **Springspot Standard**, **Springspot Advisory** and **Springspot-ready** (plus the short forms "the Score" and "the Path"). Every mention in body copy is bold and colour-coded by family: score (brick: Score, Springspot-ready), stack (teal: Stack, Standard), path (amber: Startup, Path, Advisory). It is automatic for Markdown and frontmatter text (`src/lib/brand-terms.ts`); hand-written Astro copy uses `<BrandText>`. Nav labels, buttons, eyebrows and titles stay plain.
+Named Springspot things are brands: **Springspot Score**, **Springspot Stack**, **Springspot Startup**, **Springspot Path**, **Springspot Standard**, **Springspot Build Partner** and **Springspot-ready** (plus the short forms "the Score" and "the Path"). Every mention in body copy is bold and colour-coded by family: score (brick: Score, Springspot-ready), stack (teal: Stack, Standard), path (amber: Startup, Path, Build Partner). It is automatic for Markdown and frontmatter text (`src/lib/brand-terms.ts`); hand-written Astro copy uses `<BrandText>`. Nav labels, buttons, eyebrows and titles stay plain.
 
 ## Tiers of operation
 
